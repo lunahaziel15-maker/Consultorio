@@ -32,27 +32,27 @@ const getLocalTodayISO = () => {
 const TECH_STEPS = [
   {
     id: "escaner",
-    title: "Escáner 3D",
-    desc: "Ves tu boca en pantalla en tiempo real sin pastas ni moldes incómodos.",
-    badge: "Precisión micrométrica",
+    title: "EscÃ¡ner 3D",
+    desc: "Ves tu boca en pantalla en tiempo real sin pastas ni moldes incÃ³modos.",
+    badge: "PrecisiÃ³n micromÃ©trica",
     metric: "60 seg",
     metricLabel: "Escaneo digital completo",
   },
   {
     id: "radiografia",
-    title: "Radiografía digital",
-    desc: "Imagen inmediata con 90% menos radiación para detectar caries ocultas al instante.",
-    badge: "Diagnóstico HD",
+    title: "RadiografÃ­a digital",
+    desc: "Imagen inmediata con 90% menos radiaciÃ³n para detectar caries ocultas al instante.",
+    badge: "DiagnÃ³stico HD",
     metric: "0 seg",
-    metricLabel: "Revelado instantáneo en sillón",
+    metricLabel: "Revelado instantÃ¡neo en sillÃ³n",
   },
   {
     id: "sala",
     title: "Sala preparada",
-    desc: "Anestesia digital controlada y música ambiental para una sesión sin ansiedad.",
+    desc: "Anestesia digital controlada y mÃºsica ambiental para una sesiÃ³n sin ansiedad.",
     badge: "Protocolo Sin Dolor",
     metric: "100%",
-    metricLabel: "Confort térmico y acústico",
+    metricLabel: "Confort tÃ©rmico y acÃºstico",
   },
   {
     id: "esterilizado",
@@ -60,27 +60,27 @@ const TECH_STEPS = [
     desc: "Instrumental sellado en autoclave hospitalario abierto frente a ti antes de iniciar.",
     badge: "Bioseguridad Certificada",
     metric: "ISO",
-    metricLabel: "Control bacteriológico estricto",
+    metricLabel: "Control bacteriolÃ³gico estricto",
   },
 ];
 
 const DOCTORS = [
   {
     name: "Dra. Valeria Mendoza",
-    role: "Rehabilitación & Estética Digital",
-    exp: "11 años de experiencia • Especialidad UNAM",
+    role: "RehabilitaciÃ³n & EstÃ©tica Digital",
+    exp: "11 aÃ±os de experiencia â€¢ Especialidad UNAM",
     initials: "VM",
   },
   {
-    name: "Dr. Sebastián Torres",
-    role: "Implantología & Cirugía Guiada 3D",
-    exp: "14 años de experiencia • Posgrado en Implantología",
+    name: "Dr. SebastiÃ¡n Torres",
+    role: "ImplantologÃ­a & CirugÃ­a Guiada 3D",
+    exp: "14 aÃ±os de experiencia â€¢ Posgrado en ImplantologÃ­a",
     initials: "ST",
   },
   {
     name: "Dr. Mateo Castellanos",
-    role: "Ortodoncia Invisible & Armonización",
-    exp: "9 años de experiencia • Certificación Invisalign",
+    role: "Ortodoncia Invisible & ArmonizaciÃ³n",
+    exp: "9 aÃ±os de experiencia â€¢ CertificaciÃ³n Invisalign",
     initials: "MC",
   },
 ];
@@ -88,7 +88,7 @@ const DOCTORS = [
 const REVIEWS = [
   {
     quote:
-      "Vi mi boca en 3D antes de empezar. Así sí me animé y cero dolor.",
+      "Vi mi boca en 3D antes de empezar. AsÃ­ sÃ­ me animÃ© y cero dolor.",
     author: "Fernanda R.",
     treatment: "Profilaxis & Resinas",
   },
@@ -100,15 +100,15 @@ const REVIEWS = [
   },
   {
     quote:
-      "Cerraron el espacio de mis dientes en meses, sin brackets metálicos.",
-    author: "Sofía L.",
+      "Cerraron el espacio de mis dientes en meses, sin brackets metÃ¡licos.",
+    author: "SofÃ­a L.",
     treatment: "Alineadores Invisibles",
   },
   {
     quote:
-      "Todo limpio y explicado paso a paso. Volví con toda mi familia.",
+      "Todo limpio y explicado paso a paso. VolvÃ­ con toda mi familia.",
     author: "Alejandro G.",
-    treatment: "Limpieza Ultrasónica",
+    treatment: "Limpieza UltrasÃ³nica",
   },
 ];
 
@@ -116,17 +116,17 @@ const FOUR_STEPS = [
   {
     num: "01",
     title: "Pides tu cita",
-    desc: "En línea o por WhatsApp. Te confirmamos horario sin esperas.",
+    desc: "En lÃ­nea o por WhatsApp. Te confirmamos horario sin esperas.",
   },
   {
     num: "02",
-    title: "Revisión y escaneo",
+    title: "RevisiÃ³n y escaneo",
     desc: "Ves tu boca en pantalla 3D y te explicamos todo sin prisas.",
   },
   {
     num: "03",
     title: "Tu plan con precio",
-    desc: "Sabes exactamente qué haremos y cuánto cuesta antes de empezar.",
+    desc: "Sabes exactamente quÃ© haremos y cuÃ¡nto cuesta antes de empezar.",
   },
   {
     num: "04",
@@ -136,10 +136,10 @@ const FOUR_STEPS = [
 ];
 
 const AI_TREATMENT_OPTIONS = [
-  "Valoración Digital 3D",
+  "ValoraciÃ³n Digital 3D",
   "Profilaxis / Limpieza Dental",
-  "Restauración / Resina Estética",
-  "Blanqueamiento + Restauración",
+  "RestauraciÃ³n / Resina EstÃ©tica",
+  "Blanqueamiento + RestauraciÃ³n",
   "Implantes Dentales 3D",
   "Coronas de Porcelana",
   "Endodoncia",
@@ -149,10 +149,10 @@ const AI_TREATMENT_OPTIONS = [
 const stripAsterisks = (value: string) => value.replace(/\*+/g, "");
 
 const TREATMENT_BUTTONS = [
-  "Valoración Digital 3D",
+  "ValoraciÃ³n Digital 3D",
   "Profilaxis / Limpieza Dental",
-  "Restauración / Resina Estética",
-  "Blanqueamiento + Restauración",
+  "RestauraciÃ³n / Resina EstÃ©tica",
+  "Blanqueamiento + RestauraciÃ³n",
   "Implantes Dentales 3D",
   "Coronas de Porcelana",
   "Endodoncia",
@@ -188,7 +188,7 @@ const [isBookingOpen, setIsBookingOpen] = useState(false);
 
 
 
-  const [selectedTreatment, setSelectedTreatment] = useState("Valoración Digital 3D");
+  const [selectedTreatment, setSelectedTreatment] = useState("ValoraciÃ³n Digital 3D");
   const [selectedSpecialistId, setSelectedSpecialistId] = useState<"" | "vm" | "st" | "mc">("");
   const [bookingDetail, setBookingDetail] = useState<string>("");
   const [assignedSpecialistName, setAssignedSpecialistName] = useState<string>("");
@@ -200,7 +200,7 @@ const [isBookingOpen, setIsBookingOpen] = useState(false);
   const [bookingTime, setBookingTime] = useState("10:00 AM");
 
   const handleOpenBooking = (
-    treatmentName = "Valoración Digital 3D",
+    treatmentName = "ValoraciÃ³n Digital 3D",
     detail = "",
     specialistId: "" | "vm" | "st" | "mc" = ""
   ) => {
@@ -306,7 +306,7 @@ const [isBookingOpen, setIsBookingOpen] = useState(false);
   return (
     <div className="min-h-screen bg-white text-slate-900 selection:bg-[#0089C4] selection:text-white">
       {/* =====================================================================
-          1. HERO AZUL CLÍNICO MONUMENTAL
+          1. HERO AZUL CLÃNICO MONUMENTAL
       ===================================================================== */}
       <section className="relative bg-[#0089C4] text-white overflow-hidden h-[100svh] min-h-[600px] max-h-[760px] flex flex-col justify-between">
         <motion.div
@@ -344,7 +344,7 @@ const [isBookingOpen, setIsBookingOpen] = useState(false);
               Tratamientos
             </a>
             <a href="#diagnostico-arcada" className="hover:text-white transition-colors">
-              Diagnóstico 3D
+              DiagnÃ³stico 3D
             </a>
             <a href="#resultados" className="hover:text-white transition-colors">
               Casos
@@ -353,7 +353,7 @@ const [isBookingOpen, setIsBookingOpen] = useState(false);
               Equipo
             </a>
             <a href="#proceso" className="hover:text-white transition-colors">
-              Cómo funciona
+              CÃ³mo funciona
             </a>
           </nav>
         </header>
@@ -368,7 +368,7 @@ const [isBookingOpen, setIsBookingOpen] = useState(false);
               className="lg:col-span-7 space-y-4"
             >
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-xs border border-white/25 text-[10px] font-semibold uppercase tracking-[0.18em] text-white">
-                CLÍNICA DENTAL DIGITAL • LEÓN
+                CLÃNICA DENTAL DIGITAL â€¢ LEÃ“N
               </div>
 
               <h1 className="font-display text-4xl sm:text-5xl md:text-[62px] font-medium tracking-tight text-white leading-[0.98] drop-shadow-[0_2px_16px_rgba(14,82,175,0.28)]">
@@ -385,7 +385,7 @@ const [isBookingOpen, setIsBookingOpen] = useState(false);
                 <motion.button
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
-                  onClick={() => handleOpenBooking("Valoración Digital 3D")}
+                  onClick={() => handleOpenBooking("ValoraciÃ³n Digital 3D")}
                   className="group inline-flex items-center gap-3 pl-5 pr-2 py-2 rounded-full bg-[#F5F2EB] hover:bg-white text-slate-900 font-semibold text-xs sm:text-sm shadow-lg shadow-blue-950/20 transition-all cursor-pointer"
                 >
                   <span>Agenda tu cita</span>
@@ -414,11 +414,11 @@ const [isBookingOpen, setIsBookingOpen] = useState(false);
 
               <div className="p-3.5 rounded-2xl bg-white/15 backdrop-blur-md border border-white/25 flex items-center gap-3 w-full sm:w-auto lg:w-72">
                 <div className="w-9 h-9 rounded-full bg-white/20 border border-white/35 flex items-center justify-center font-display font-semibold text-xs text-white shrink-0">
-                  4.9★
+                  4.9â˜…
                 </div>
                 <div>
                   <p className="text-xs font-semibold text-white">
-                    Atención sin dolor
+                    AtenciÃ³n sin dolor
                   </p>
                   <p className="text-[11px] text-white/90">
                     +480 sonrisas restauradas con escaneo 3D
@@ -431,7 +431,7 @@ const [isBookingOpen, setIsBookingOpen] = useState(false);
       </section>
 
       {/* =====================================================================
-          2. TRATAMIENTOS PIEZA POR PIEZA + SIMULADOR DE ARCADA EN AZUL CLÍNICO
+          2. TRATAMIENTOS PIEZA POR PIEZA + SIMULADOR DE ARCADA EN AZUL CLÃNICO
       ===================================================================== */}
       <div className="pt-2 lg:pt-4">
         <ToothPieceShowcase onSelectTreatment={handleOpenBooking} />
@@ -468,23 +468,23 @@ const [isBookingOpen, setIsBookingOpen] = useState(false);
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            {/* Tarjeta Clínica Izquierda */}
+            {/* Tarjeta ClÃ­nica Izquierda */}
             <div className="lg:col-span-5 p-7 sm:p-8 rounded-3xl bg-white text-slate-900 border border-white/80 shadow-[0_24px_50px_-14px_rgba(7,25,48,0.26)] space-y-5">
               <span className="inline-block px-3 py-1 rounded-full bg-sky-100 text-[#0089C4] text-xs font-semibold">
-                Blanqueamiento + Restauración
+                Blanqueamiento + RestauraciÃ³n
               </span>
               <h3 className="font-display text-2xl font-semibold text-slate-900">
-                Eliminación de caries y sarro profundo
+                EliminaciÃ³n de caries y sarro profundo
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                 Devolvemos la estructura, el brillo y la salud completa del
-                esmalte en una sola sesión clínica sin sensibilidad posterior.
+                esmalte en una sola sesiÃ³n clÃ­nica sin sensibilidad posterior.
               </p>
 
               <div className="pt-3 border-t border-slate-200/80 grid grid-cols-2 gap-4 text-xs">
                 <div>
-                  <span className="text-slate-400 block">Duración</span>
-                  <span className="font-semibold text-slate-900">1 sesión (45 min)</span>
+                  <span className="text-slate-400 block">DuraciÃ³n</span>
+                  <span className="font-semibold text-slate-900">1 sesiÃ³n (45 min)</span>
                 </div>
                 <div>
                   <span className="text-slate-400 block">Sensibilidad</span>
@@ -493,7 +493,7 @@ const [isBookingOpen, setIsBookingOpen] = useState(false);
               </div>
 
               <button
-                onClick={() => handleOpenBooking("Restauración y Blanqueamiento")}
+                onClick={() => handleOpenBooking("RestauraciÃ³n y Blanqueamiento")}
                 className="w-full py-3.5 rounded-full bg-[#071930] hover:bg-[#0F2F57] text-white font-semibold text-xs transition-colors cursor-pointer shadow-sm"
               >
                 Quiero este resultado
@@ -509,7 +509,7 @@ const [isBookingOpen, setIsBookingOpen] = useState(false);
       </motion.section>
 
       {/* =====================================================================
-          4. QUIÉN TE ATIENDE
+          4. QUIÃ‰N TE ATIENDE
       ===================================================================== */}
       <motion.section
         initial={{ opacity: 0, y: 24 }}
@@ -522,10 +522,10 @@ const [isBookingOpen, setIsBookingOpen] = useState(false);
         <div className="max-w-6xl mx-auto">
           <div className="text-center max-w-xl mx-auto mb-14">
             <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-sky-100">
-              EQUIPO CLÍNICO
+              EQUIPO CLÃNICO
             </span>
             <h2 className="font-display text-3xl sm:text-5xl font-medium tracking-tight text-white mt-2">
-              Quién te atiende
+              QuiÃ©n te atiende
             </h2>
           </div>
 
@@ -563,11 +563,11 @@ const [isBookingOpen, setIsBookingOpen] = useState(false);
 
                 <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
                   <span className="text-[11px] font-medium text-slate-400">
-                    Cédula verificada
+                    CÃ©dula verificada
                   </span>
                   <button
                     type="button"
-                    onClick={() => handleOpenBooking("Valoración Digital 3D", "", idx === 0 ? "vm" : idx === 1 ? "st" : "mc")}
+                    onClick={() => handleOpenBooking("ValoraciÃ³n Digital 3D", "", idx === 0 ? "vm" : idx === 1 ? "st" : "mc")}
                     className="inline-flex items-center gap-1 text-xs font-semibold text-slate-900 hover:text-[#0089C4] transition-colors cursor-pointer"
                   >
                     <span>Agendar</span>
@@ -581,7 +581,7 @@ const [isBookingOpen, setIsBookingOpen] = useState(false);
       </motion.section>
 
       {/* =====================================================================
-          5. VES TU BOCA ANTES DE TOCARLA (TECNOLOGÍA INTERACTIVA)
+          5. VES TU BOCA ANTES DE TOCARLA (TECNOLOGÃA INTERACTIVA)
       ===================================================================== */}
       <motion.section
         initial={{ opacity: 0, y: 24 }}
@@ -594,7 +594,7 @@ const [isBookingOpen, setIsBookingOpen] = useState(false);
         <div className="max-w-6xl mx-auto">
           <div className="max-w-xl mb-8">
             <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-400">
-              TECNOLOGÍA Y CONFORT
+              TECNOLOGÃA Y CONFORT
             </span>
             <h2 className="font-display text-3xl sm:text-5xl font-semibold tracking-tight text-slate-900 mt-1.5 leading-[1.08]">
               Ves tu boca <br />
@@ -705,7 +705,7 @@ const [isBookingOpen, setIsBookingOpen] = useState(false);
                     ))}
                   </div>
                   <p className="text-xs sm:text-sm font-medium text-slate-800 leading-relaxed">
-                    “{rev.quote}”
+                    â€œ{rev.quote}â€
                   </p>
                 </div>
 
@@ -737,7 +737,7 @@ const [isBookingOpen, setIsBookingOpen] = useState(false);
         <div className="max-w-6xl mx-auto">
           <div className="max-w-xl mb-8">
             <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-400">
-              CÓMO FUNCIONA
+              CÃ“MO FUNCIONA
             </span>
             <h2 className="font-display text-3xl sm:text-5xl font-semibold tracking-tight text-slate-900 mt-1.5 leading-[1.08]">
               De la cita a tu plan, <br />
@@ -781,7 +781,7 @@ const [isBookingOpen, setIsBookingOpen] = useState(false);
                 <div className="bg-white rounded-2xl p-5 border border-slate-200/70 space-y-3 text-xs">
                   <div className="flex items-center justify-between py-1.5 border-b border-slate-100">
                     <span className="text-slate-600">
-                      Escaneo Intraoral 3D + Diagnóstico
+                      Escaneo Intraoral 3D + DiagnÃ³stico
                     </span>
                     <span className="font-semibold text-emerald-600">
                       Incluido
@@ -789,7 +789,7 @@ const [isBookingOpen, setIsBookingOpen] = useState(false);
                   </div>
                   <div className="flex items-center justify-between py-1.5 border-b border-slate-100">
                     <span className="text-slate-600">
-                      Profilaxis Ultrasónica Air-Flow
+                      Profilaxis UltrasÃ³nica Air-Flow
                     </span>
                     <span className="font-semibold text-slate-900">
                       $950 MXN
@@ -797,7 +797,7 @@ const [isBookingOpen, setIsBookingOpen] = useState(false);
                   </div>
                   <div className="flex items-center justify-between py-1.5">
                     <span className="text-slate-600">
-                      Restauración Biomimética (por pieza)
+                      RestauraciÃ³n BiomimÃ©tica (por pieza)
                     </span>
                     <span className="font-semibold text-slate-900">
                       $1,100 MXN
@@ -807,10 +807,10 @@ const [isBookingOpen, setIsBookingOpen] = useState(false);
 
                 <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
                   <div className="text-xs text-slate-500">
-                    Sin cargos ocultos • Pagos flexibles
+                    Sin cargos ocultos â€¢ Pagos flexibles
                   </div>
                   <button
-                    onClick={() => handleOpenBooking("Valoración Digital 3D")}
+                    onClick={() => handleOpenBooking("ValoraciÃ³n Digital 3D")}
                     className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#0089C4] hover:bg-blue-800 text-white text-xs font-semibold transition-colors cursor-pointer"
                   >
                     <span>Agendar mi cita ahora</span>
@@ -824,7 +824,7 @@ const [isBookingOpen, setIsBookingOpen] = useState(false);
       </motion.section>
 
       {/* =====================================================================
-          FOOTER CLÍNICO
+          FOOTER CLÃNICO
       ===================================================================== */}
       <footer className="bg-[#0089C4] text-white py-14 px-6 md:px-14">
         <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-10 border-b border-white/20">
@@ -837,7 +837,7 @@ const [isBookingOpen, setIsBookingOpen] = useState(false);
               />
             </div>
             <p className="text-xs text-white/90 max-w-sm">
-              Odontología de alta precisión, tratamientos sin dolor y
+              OdontologÃ­a de alta precisiÃ³n, tratamientos sin dolor y
               precios transparentes desde la primera consulta.
             </p>
           </div>
@@ -845,11 +845,11 @@ const [isBookingOpen, setIsBookingOpen] = useState(false);
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 text-xs text-white/95">
             <div className="flex items-start gap-2">
               <MapPin className="w-4 h-4 text-sky-100 shrink-0 mt-0.5" />
-              <span>Blvd. Campestre #1420, Jardines del Moral, León, Gto.</span>
+              <span>Blvd. Campestre #1420, Jardines del Moral, LeÃ³n, Gto.</span>
             </div>
             <div className="flex items-start gap-2">
               <Clock className="w-4 h-4 text-sky-100 shrink-0 mt-0.5" />
-              <span>Lun–Vie 9:30–19:30 • Sáb 9:30–14:30</span>
+              <span>Lunâ€“Vie 9:30â€“19:30 â€¢ SÃ¡b 9:30â€“14:30</span>
             </div>
             <div className="flex items-center gap-2">
               <Phone className="w-4 h-4 text-sky-100 shrink-0" />
@@ -859,7 +859,7 @@ const [isBookingOpen, setIsBookingOpen] = useState(false);
         </div>
 
         <div className="max-w-6xl mx-auto pt-6 flex flex-col sm:flex-row items-center justify-between text-[11px] text-white/85 gap-2">
-          <span>© {currentYear} Dental Life. Todos los derechos reservados.</span>
+          <span>Â© {currentYear} Dental Life. Todos los derechos reservados.</span>
           <div className="flex flex-wrap items-center gap-2 text-xs text-white/90">
             <button
               type="button"
@@ -868,7 +868,7 @@ const [isBookingOpen, setIsBookingOpen] = useState(false);
             >
               Aviso de Privacidad
             </button>
-            <span>•</span>
+            <span>â€¢</span>
             <button
               type="button"
               onClick={() => setLegalModal("cofepris")}
@@ -904,8 +904,8 @@ const [isBookingOpen, setIsBookingOpen] = useState(false);
                 />
               </div>
               <div>
-                <p className="text-xs font-semibold leading-tight">Asistente IA • Dental Life</p>
-                <p className="text-[11px] text-blue-100">En línea • León, Gto.</p>
+                <p className="text-xs font-semibold leading-tight">Asistente IA â€¢ Dental Life</p>
+                <p className="text-[11px] text-blue-100">En lÃ­nea â€¢ LeÃ³n, Gto.</p>
               </div>
             </div>
             <button
@@ -984,16 +984,16 @@ const [isBookingOpen, setIsBookingOpen] = useState(false);
             <button
               type="button"
               disabled={isAiLoading}
-              onClick={() => handleSendAi("¿Qué horarios y ubicación tienen?")}
+              onClick={() => handleSendAi("Â¿QuÃ© horarios y ubicaciÃ³n tienen?")}
               className="px-2.5 py-1 rounded-full bg-blue-50 hover:bg-blue-100 text-[#0089C4] text-[11px] font-medium transition-colors cursor-pointer disabled:opacity-50"
             >
-              Horarios y ubicación
+              Horarios y ubicaciÃ³n
             </button>
             <button
               type="button"
               onClick={() => {
                 setIsAiOpen(false);
-                handleOpenBooking("Valoración Digital 3D");
+                handleOpenBooking("ValoraciÃ³n Digital 3D");
               }}
               className="px-2.5 py-1 rounded-full bg-[#0089C4] hover:bg-blue-800 text-white text-[11px] font-medium transition-colors cursor-pointer"
             >
@@ -1038,7 +1038,7 @@ const [isBookingOpen, setIsBookingOpen] = useState(false);
             <div className="flex items-start justify-between gap-4 border-b border-slate-100 pb-4">
               <div>
                 <span className="text-[10px] font-bold uppercase tracking-widest text-[#0089C4]">
-                  COTIZACIÓN Y CITA DIGITAL
+                  COTIZACIÃ“N Y CITA DIGITAL
                 </span>
                 <h3 className="font-display text-xl font-semibold text-slate-900 mt-0.5">
                   Agenda o cotiza tu tratamiento
@@ -1058,12 +1058,12 @@ const [isBookingOpen, setIsBookingOpen] = useState(false);
               <div className="py-6 text-center space-y-3">
                 <CheckCircle2 className="w-12 h-12 text-emerald-500 mx-auto" />
                 <h4 className="font-display text-lg font-semibold text-slate-900">
-                  ¡Solicitud recibida en Dental Life!
+                  Â¡Solicitud recibida en Dental Life!
                 </h4>
                 <p className="text-xs sm:text-sm text-slate-600 max-w-md mx-auto">
                   Notificamos directamente a <strong>{assignedSpecialistName}</strong> sobre tu cita de <strong>{selectedTreatment}</strong>
                   {bookingDate ? ` para el ${bookingDate}` : ""}
-                  {bookingTime ? ` a las ${bookingTime}` : ""}. Nuestro equipo en León te contactará para confirmar tu cotización y horario.
+                  {bookingTime ? ` a las ${bookingTime}` : ""}. Nuestro equipo en LeÃ³n te contactarÃ¡ para confirmar tu cotizaciÃ³n y horario.
                 </p>
                 <div className="pt-2">
                   <button
@@ -1082,26 +1082,26 @@ const [isBookingOpen, setIsBookingOpen] = useState(false);
               <form onSubmit={handleConfirmBooking} className="space-y-4 text-xs">
                 <div>
                   <label className="block font-semibold text-slate-700 mb-1">
-                    Tratamiento o cotización
+                    Tratamiento o cotizaciÃ³n
                   </label>
                   <select
                     value={selectedTreatment}
                     onChange={(e) => { setSelectedTreatment(e.target.value); setPatientName(""); setPatientPhone(""); }}
                     className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-800 focus:outline-none focus:border-[#0089C4]"
                   >
-                    <option value="Valoración Digital 3D">Valoración Digital 3D</option>
+                    <option value="ValoraciÃ³n Digital 3D">ValoraciÃ³n Digital 3D</option>
                     <option value="Implante Dental">Implante Dental</option>
-                    <option value="Resina Estética / Endodoncia">Resina Estética / Endodoncia</option>
+                    <option value="Resina EstÃ©tica / Endodoncia">Resina EstÃ©tica / Endodoncia</option>
                     <option value="Corona de Porcelana">Corona de Porcelana</option>
                     <option value="Profilaxis / Limpieza Dental">Profilaxis / Limpieza Dental</option>
                     <option value="Ortodoncia">Ortodoncia</option>
-                    <option value="Restauración y Blanqueamiento">Restauración y Blanqueamiento</option>
-                    <option value="Cotización General de Plan">Cotización General de Plan</option>
+                    <option value="RestauraciÃ³n y Blanqueamiento">RestauraciÃ³n y Blanqueamiento</option>
+                    <option value="CotizaciÃ³n General de Plan">CotizaciÃ³n General de Plan</option>
                   </select>
                   {bookingDetail && (
                     <div className="mt-2.5 p-3 rounded-xl bg-sky-50/80 border border-sky-100 text-xs text-slate-700 leading-relaxed">
                       <span className="font-semibold text-[#0089C4] block mb-0.5">
-                        Detalle de tu diagnóstico:
+                        Detalle de tu diagnÃ³stico:
                       </span>
                       {bookingDetail}
                     </div>
@@ -1110,17 +1110,17 @@ const [isBookingOpen, setIsBookingOpen] = useState(false);
 
                 <div>
                   <label className="block font-semibold text-slate-700 mb-1">
-                    Especialista asignado (notificación directa)
+                    Especialista asignado (notificaciÃ³n directa)
                   </label>
                   <select
                     value={selectedSpecialistId}
                     onChange={(e) => setSelectedSpecialistId(e.target.value as "" | "vm" | "st" | "mc")}
                     className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-800 bg-white focus:outline-none focus:border-[#0089C4]"
                   >
-                    <option value="">Asignación automática según tratamiento</option>
-                    <option value="vm">Dra. Valeria Mendoza — Rehabilitación & Estética</option>
-                    <option value="st">Dr. Sebastián Torres — Implantología 3D</option>
-                    <option value="mc">Dr. Mateo Castellanos — Ortodoncia Invisible</option>
+                    <option value="">AsignaciÃ³n automÃ¡tica segÃºn tratamiento</option>
+                    <option value="vm">Dra. Valeria Mendoza â€” RehabilitaciÃ³n & EstÃ©tica</option>
+                    <option value="st">Dr. SebastiÃ¡n Torres â€” ImplantologÃ­a 3D</option>
+                    <option value="mc">Dr. Mateo Castellanos â€” Ortodoncia Invisible</option>
                   </select>
                 </div>
 
@@ -1134,13 +1134,13 @@ const [isBookingOpen, setIsBookingOpen] = useState(false);
                       required
                       value={patientName}
                       onChange={(e) => setPatientName(e.target.value)}
-                      placeholder="Ej. Valeria López"
+                      placeholder="Ej. Valeria LÃ³pez"
                       className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-slate-900 focus:outline-none focus:border-blue-600"
                     />
                   </div>
                   <div>
                     <label className="block font-semibold text-slate-700 mb-1">
-                      Teléfono / WhatsApp
+                      TelÃ©fono / WhatsApp
                     </label>
                     <input
                       type="tel"
@@ -1159,7 +1159,7 @@ const [isBookingOpen, setIsBookingOpen] = useState(false);
                       Fecha preferida
                     </label>
                     <input
-                      type="date"
+                      type="date" style={{ width: "100%", minWidth: 0, maxWidth: "100%", boxSizing: "border-box" }}
                       min={getLocalTodayISO()}
                       value={bookingDate && bookingDate >= getLocalTodayISO() ? bookingDate : getLocalTodayISO()}
                       onChange={(e) => setBookingDate(e.target.value)}
@@ -1196,7 +1196,7 @@ const [isBookingOpen, setIsBookingOpen] = useState(false);
                     className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0089C4] hover:bg-blue-800 text-white font-semibold transition-colors cursor-pointer"
                   >
                     <Calendar className="w-4 h-4" />
-                    <span>Confirmar cotización / cita</span>
+                    <span>Confirmar cotizaciÃ³n / cita</span>
                   </button>
                 </div>
               </form>
@@ -1218,8 +1218,8 @@ const [isBookingOpen, setIsBookingOpen] = useState(false);
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <h3 className="text-lg font-bold text-slate-900">
                 {legalModal === "privacidad"
-                  ? "Aviso de Privacidad — Dental Life"
-                  : "Permiso Sanitario COFEPRIS — Dental Life"}
+                  ? "Aviso de Privacidad â€” Dental Life"
+                  : "Permiso Sanitario COFEPRIS â€” Dental Life"}
               </h3>
               <button
                 type="button"
@@ -1233,19 +1233,19 @@ const [isBookingOpen, setIsBookingOpen] = useState(false);
             {legalModal === "privacidad" ? (
               <div className="text-xs sm:text-sm text-slate-600 space-y-2.5 leading-relaxed">
                 <p>
-                  <strong>Dental Life</strong> (León, Guanajuato) recaba y trata sus datos personales y de salud exclusivamente para agendar citas, integrar su expediente clínico odontológico, elaborar planes de tratamiento y dar seguimiento a su atención.
+                  <strong>Dental Life</strong> (LeÃ³n, Guanajuato) recaba y trata sus datos personales y de salud exclusivamente para agendar citas, integrar su expediente clÃ­nico odontolÃ³gico, elaborar planes de tratamiento y dar seguimiento a su atenciÃ³n.
                 </p>
                 <p>
-                  Usted puede ejercer en cualquier momento sus derechos de Acceso, Rectificación, Cancelación y Oposición (ARCO) comunicándose directamente con nuestra clínica.
+                  Usted puede ejercer en cualquier momento sus derechos de Acceso, RectificaciÃ³n, CancelaciÃ³n y OposiciÃ³n (ARCO) comunicÃ¡ndose directamente con nuestra clÃ­nica.
                 </p>
               </div>
             ) : (
               <div className="text-xs sm:text-sm text-slate-600 space-y-2.5 leading-relaxed">
                 <p>
-                  Los servicios de odontología, diagnóstico digital y estética dental de <strong>Dental Life</strong> en León, Guanajuato operan bajo regulación sanitaria aplicable en materia de salud y publicidad sanitaria.
+                  Los servicios de odontologÃ­a, diagnÃ³stico digital y estÃ©tica dental de <strong>Dental Life</strong> en LeÃ³n, Guanajuato operan bajo regulaciÃ³n sanitaria aplicable en materia de salud y publicidad sanitaria.
                 </p>
                 <p className="rounded-xl bg-slate-50 border border-slate-200 p-3 text-xs text-slate-700">
-                  <strong>Clave / Folio de Aviso o Permiso Sanitario:</strong> Pendiente de asignar / Capturar folio oficial de la clínica.
+                  <strong>Clave / Folio de Aviso o Permiso Sanitario:</strong> Pendiente de asignar / Capturar folio oficial de la clÃ­nica.
                 </p>
               </div>
             )}
