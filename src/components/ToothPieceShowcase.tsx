@@ -177,6 +177,7 @@ export default function ToothPieceShowcase({
                 );
               })}
             </div>
+            </div>
  </motion.div>
 
  <div className="relative w-full flex items-center justify-center min-h-[240px] sm:min-h-[300px] md:min-h-[330px] overflow-hidden px-1 sm:px-2">
