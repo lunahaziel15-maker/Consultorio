@@ -215,15 +215,15 @@ export default function ToothPieceShowcase({
                   <div
                   role="tablist"
                   aria-label="Indicador de tratamiento"
-                  className="relative inline-flex items-center justify-center gap-3 px-3.5 py-2 rounded-full bg-slate-100/90 border border-slate-200/80 shadow-xs select-none"
+                  className="relative inline-flex items-center justify-center gap-2 px-2.5 py-1.5 rounded-full bg-slate-100/90 border border-slate-200/80 shadow-2xs select-none"
                 >
                   <motion.span
                     aria-hidden="true"
                     initial={false}
-                    animate={{ x: activeIdx * 24 }}
+                    animate={{ x: activeIdx * 16 }}
                     transition={{ type: "tween", duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                    style={{ left: "14px" }}
-                    className="pointer-events-none absolute w-3 h-3 rounded-full bg-[#0089C4] shadow-[0_0_8px_rgba(0,137,196,0.45)]"
+                    style={{ left: "10px" }}
+                    className="pointer-events-none absolute w-2 h-2 rounded-full bg-[#0089C4] shadow-[0_0_6px_rgba(0,137,196,0.4)]"
                   />
                   {TREATMENTS.map((item, dotIdx) => (
                     <button
@@ -231,10 +231,10 @@ export default function ToothPieceShowcase({
                       type="button"
                       aria-label={`Ir a ${item.tab}`}
                       onClick={() => setActiveIdx(dotIdx)}
-                      className="relative z-10 w-3 h-3 flex items-center justify-center cursor-pointer focus:outline-none"
+                      className="relative z-10 w-2 h-2 flex items-center justify-center cursor-pointer focus:outline-none"
                     >
                       <span
-                        className={`w-3 h-3 rounded-full transition-colors duration-200 ${
+                        className={`w-2 h-2 rounded-full transition-colors duration-200 ${
                           activeIdx === dotIdx
                             ? "bg-transparent"
                             : "bg-slate-300/85 border border-slate-400/35 hover:bg-slate-400/70"
