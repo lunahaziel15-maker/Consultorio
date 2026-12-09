@@ -244,6 +244,7 @@ export default function ToothPieceShowcase({
             })}
           </div>
           </motion.div>
+ </AnimatePresence>
  </div>
  </motion.div>
  </motion.section>
