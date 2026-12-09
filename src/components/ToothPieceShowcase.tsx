@@ -153,30 +153,7 @@ export default function ToothPieceShowcase({
  pieza por pieza
  </h2>
 
- <div className="mt-4 flex items-center justify-center gap-2.5 select-none" role="tablist" aria-label="Indicador de tratamiento">
-              {Array.from({ length: TREATMENTS.length }).map((_, dotIdx) => {
-                const isActive = activeIdx === dotIdx;
-                return (
-                  <button
-                    key={dotIdx}
-                    type="button"
-                    aria-label={`Ir a opción ${dotIdx + 1}`}
-                    onClick={() => setActiveIdx(dotIdx)}
-                    className="relative h-2.5 flex items-center justify-center cursor-pointer focus:outline-none group"
-                  >
-                    <motion.span
-                      layout
-                      transition={{ type: "spring", stiffness: 460, damping: 30, mass: 0.7 }}
-                      className={`block h-2.5 rounded-full transition-colors duration-200 ${
-                        isActive
-                          ? "w-8 bg-gradient-to-r from-[#0077AB] via-[#0089C4] to-[#29AEE8] shadow-[0_0_12px_rgba(0,137,196,0.55)]"
-                          : "w-2.5 bg-slate-200 group-hover:bg-slate-300"
-                      }`}
-                    />
-                  </button>
-                );
-              })}
-            </div>
+ 
             </div>
  </motion.div>
 
