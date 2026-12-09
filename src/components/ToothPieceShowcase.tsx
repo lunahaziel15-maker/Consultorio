@@ -210,21 +210,39 @@ export default function ToothPieceShowcase({
  draggable={false}
  className="w-44 h-52 sm:w-56 sm:h-64 md:w-64 md:h-72 object-contain pointer-events-none"
  />
+          <div className="mt-4 flex items-center justify-center gap-2.5 select-none" role="tablist" aria-label="Indicador de tratamiento">
+            {Array.from({ length: TREATMENTS.length }).map((_, dotIdx) => {
+              const isActive = activeIdx === dotIdx;
+              return (
+                <button
+                  key={dotIdx}
+                  type="button"
+                  aria-label={`Ir a opción ${dotIdx + 1}`}
+                  onClick={() => setActiveIdx(dotIdx)}
+                  className="relative h-2.5 flex items-center justify-center cursor-pointer focus:outline-none group"
+                >
+                  {isActive ? (
+                    <motion.span
+                      layoutId="toothActiveIndicator"
+                      transition={{ type: "spring", stiffness: 420, damping: 28, mass: 0.75 }}
+                      className="block w-8 h-2.5 rounded-full bg-gradient-to-r from-[#0077AB] via-[#0089C4] to-[#29AEE8] shadow-[0_0_12px_rgba(0,137,196,0.5)]"
+                    />
+                  ) : (
+                    <motion.span
+                      initial={false}
+                      animate={{ scale: 1, opacity: 0.85 }}
+                      whileHover={{ scale: 1.25, opacity: 1 }}
+                      transition={{ type: "spring", stiffness: 450, damping: 25 }}
+                      className="block w-2.5 h-2.5 rounded-full bg-slate-200 group-hover:bg-slate-300"
+                    />
+                  )}
+                </button>
+              );
+            })}
+          </div>
 
             <div className="mt-3 flex flex-col items-center gap-1.5 select-none" aria-hidden="true">
-              <div className="flex items-center justify-center gap-2">
-                {[0, 1, 2, 3].map((dotIdx) => {
-                  const isActive = activeIdx === dotIdx;
-                  return (
-                    <span
-                      key={dotIdx}
-                      className={`h-2 rounded-full transition-all duration-300 ${isActive ? "w-6 bg-[#0089C4]" : "w-2 bg-slate-300"}`}
-                    />
-                  );
-                })}
-              </div>
               
-            </div>
  </motion.div>
  </AnimatePresence>
  </motion.div>
