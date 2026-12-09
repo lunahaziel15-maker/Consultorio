@@ -178,31 +178,7 @@ export default function ToothPieceShowcase({
  {current.watermark}
  </motion.span>
  </AnimatePresence>
-        <div className="w-full flex justify-center mt-3 z-10">
-            <div className="mt-3 flex items-center justify-center gap-2.5 select-none" role="tablist" aria-label="Indicador de tratamiento">
-                {TREATMENTS.map((item, dotIdx) => {
-                  const isActive = activeIdx === dotIdx;
-                  return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      aria-label={`Ir a ${item.tab}`}
-                      onClick={() => setActiveIdx(dotIdx)}
-                      className="relative w-3 h-3 flex items-center justify-center cursor-pointer focus:outline-none"
-                    >
-                      <span className="w-2.5 h-2.5 rounded-full bg-slate-300/80 border border-slate-400/30 block" />
-                      {isActive && (
-                        <motion.span
-                          layoutId="activeToothDot"
-                          transition={{ type: "tween", duration: 0.24, ease: "easeInOut" }}
-                          className="absolute inset-0 m-auto w-3 h-3 rounded-full bg-[#0089C4] shadow-[0_0_8px_rgba(0,137,196,0.45)]"
-                        />
-                      )}
-                    </button>
-                  );
-                })}
-              </div>
-          </div>
+        
  </motion.div>
 
  <motion.div
@@ -235,6 +211,31 @@ export default function ToothPieceShowcase({
  draggable={false}
  className="w-44 h-52 sm:w-56 sm:h-64 md:w-64 md:h-72 object-contain pointer-events-none"
  />
+                <div className="w-full flex justify-center mt-3">
+                  <div className="mt-3 flex items-center justify-center gap-2.5 select-none" role="tablist" aria-label="Indicador de tratamiento">
+                {TREATMENTS.map((item, dotIdx) => {
+                  const isActive = activeIdx === dotIdx;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      aria-label={`Ir a ${item.tab}`}
+                      onClick={() => setActiveIdx(dotIdx)}
+                      className="relative w-3 h-3 flex items-center justify-center cursor-pointer focus:outline-none"
+                    >
+                      <span className="w-2.5 h-2.5 rounded-full bg-slate-300/80 border border-slate-400/30 block" />
+                      {isActive && (
+                        <motion.span
+                          layoutId="activeToothDot"
+                          transition={{ type: "tween", duration: 0.24, ease: "easeInOut" }}
+                          className="absolute inset-0 m-auto w-3 h-3 rounded-full bg-[#0089C4] shadow-[0_0_8px_rgba(0,137,196,0.45)]"
+                        />
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+                </div>
           </motion.div>
  </AnimatePresence>
  </motion.div>
