@@ -210,7 +210,7 @@ export default function ToothPieceShowcase({
  draggable={false}
  className="w-44 h-52 sm:w-56 sm:h-64 md:w-64 md:h-72 object-contain pointer-events-none"
  />
-          <div className="mt-4 flex items-center justify-center gap-2.5 select-none" role="tablist" aria-label="Indicador de tratamiento">
+          <div className="mt-4 inline-flex items-center justify-center gap-3 px-3.5 py-2 rounded-full bg-slate-100/90 border border-slate-200/80 shadow-xs select-none" role="tablist" aria-label="Indicador de tratamiento">
             {Array.from({ length: TREATMENTS.length }).map((_, dotIdx) => {
               const isActive = activeIdx === dotIdx;
               return (
@@ -219,59 +219,30 @@ export default function ToothPieceShowcase({
                   type="button"
                   aria-label={`Ir a opción ${dotIdx + 1}`}
                   onClick={() => setActiveIdx(dotIdx)}
-                  className="relative h-2.5 flex items-center justify-center cursor-pointer focus:outline-none group"
+                  className="relative h-3 flex items-center justify-center cursor-pointer focus:outline-none group"
                 >
                   {isActive ? (
                     <motion.span
-                      layoutId="toothActiveIndicator"
-                      transition={{ type: "spring", stiffness: 420, damping: 28, mass: 0.75 }}
-                      className="block w-8 h-2.5 rounded-full bg-gradient-to-r from-[#0077AB] via-[#0089C4] to-[#29AEE8] shadow-[0_0_12px_rgba(0,137,196,0.5)]"
+                      layoutId="toothPillIndicator"
+                      initial={{ scaleX: 0.75 }}
+                      animate={{ scaleX: 1 }}
+                      transition={{ type: "spring", stiffness: 380, damping: 26, mass: 0.8 }}
+                      className="block w-9 h-3 rounded-full bg-[#0089C4] ring-2 ring-[#0089C4]/25 shadow-sm"
                     />
                   ) : (
                     <motion.span
                       initial={false}
-                      animate={{ scale: 1, opacity: 0.85 }}
-                      whileHover={{ scale: 1.25, opacity: 1 }}
-                      transition={{ type: "spring", stiffness: 450, damping: 25 }}
-                      className="block w-2.5 h-2.5 rounded-full bg-slate-200 group-hover:bg-slate-300"
+                      animate={{ scale: 1 }}
+                      whileHover={{ scale: 1.25 }}
+                      whileTap={{ scale: 0.9 }}
+                      transition={{ type: "spring", stiffness: 460, damping: 24 }}
+                      className="block w-3 h-3 rounded-full bg-slate-300 border border-slate-400/40 group-hover:bg-slate-400"
                     />
                   )}
                 </button>
               );
             })}
           </div>
-
-            <div className="mt-3 flex flex-col items-center gap-1.5 select-none" aria-hidden="true">
-              
-            </div>
- </motion.div>
- </AnimatePresence>
- </motion.div>
- </div>
-
- <motion.div style={{ opacity: contentOpacity }} className="max-w-6xl mx-auto px-6 md:px-14">
- <div className="mt-3 grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
- <div className="md:col-span-8" />
-
- <div className="md:col-span-4 space-y-1.5 text-left">
- <h3 className="font-display text-sm sm:text-[15px] font-bold text-slate-900 leading-snug">
- {current.headline}
- </h3>
- <p className="text-[11px] sm:text-xs text-slate-500 leading-relaxed">
- {current.description}
- </p>
- <div className="pt-1 flex items-center gap-4 text-[11px] sm:text-[11px] sm:text-xs font-semibold">
- <span className="text-[#0089C4]">{current.note}</span>
- <button
- type="button"
- onClick={() => onSelectTreatment(current.treatment)}
- className="inline-flex items-center gap-0.5 text-slate-900 hover:text-[#0089C4] underline underline-offset-4 transition-colors cursor-pointer"
- >
- <span>Cotizar</span>
- <ArrowUpRight className="w-3.5 h-3.5" />
- </button>
- </div>
- </div>
  </div>
  </motion.div>
  </motion.section>
