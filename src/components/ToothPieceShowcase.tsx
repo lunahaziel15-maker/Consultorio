@@ -225,7 +225,7 @@ export default function ToothPieceShowcase({
                       {isActive && (
                         <motion.span
                           layoutId="activeToothDot"
-                          transition={{ type: "spring", stiffness: 450, damping: 32 }}
+                          transition={{ type: "tween", duration: 0.22, ease: "easeInOut" }}
                           className="absolute inset-0 m-auto w-3 h-3 rounded-full bg-[#0089C4] shadow-[0_0_8px_rgba(0,137,196,0.45)]"
                         />
                       )}
