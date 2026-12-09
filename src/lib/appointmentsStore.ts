@@ -88,7 +88,7 @@ export function saveAppointment(
  };
  const updated = [created,...all];
  window.localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
- window.dispatchEvent(new Event("orvia-appointments-updated"));
+ window.dispatchEvent(new Event("Dental Life-appointments-updated"));
  return created;
 }
 
@@ -97,7 +97,7 @@ export function markAllReadForSpecialist(specialistId: "vm" | "st" | "mc") {
  a.specialistId === specialistId ? {...a, isNew: false } : a
  );
  window.localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
- window.dispatchEvent(new Event("orvia-appointments-updated"));
+ window.dispatchEvent(new Event("Dental Life-appointments-updated"));
 }
 
 export function toggleConfirmAppointment(id: string) {
@@ -111,7 +111,7 @@ export function toggleConfirmAppointment(id: string) {
  : a
  );
  window.localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
- window.dispatchEvent(new Event("orvia-appointments-updated"));
+ window.dispatchEvent(new Event("Dental Life-appointments-updated"));
 }
 export function buildConfirmationMessageText(apt: SpecialistAppointment): string {
  const lines = [

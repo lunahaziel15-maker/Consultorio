@@ -42,7 +42,7 @@ export default function DentalAssistantWidget({
  {
  id: "welcome",
  sender: "ai",
- text: "Hola, soy el asistente clínico de Orvia Dental. Puedo darte precios exactos, resolver dudas sobre tratamientos sin dolor o apartarte una cita hoy mismo. ¿En qué te ayudo?",
+ text: "Hola, soy el asistente clínico de Dental Life. Puedo darte precios exactos, resolver dudas sobre tratamientos sin dolor o apartarte una cita hoy mismo. ¿En qué te ayudo?",
  },
  ]);
 
@@ -140,7 +140,7 @@ export default function DentalAssistantWidget({
  };
 
  const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
- "Hola Orvia Dental, me gustaría recibir información y agendar una valoración."
+ "Hola Dental Life, me gustaría recibir información y agendar una valoración."
  )}`;
 
  return (
@@ -164,7 +164,7 @@ export default function DentalAssistantWidget({
  <div>
  <div className="flex items-center gap-1.5">
  <span className="text-xs font-semibold text-slate-900">
- Asistente Orvia IA
+ Asistente Dental Life IA
  </span>
  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
  </div>

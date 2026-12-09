@@ -39,10 +39,10 @@ export default function SpecialistDashboardPage() {
  useEffect(() => {
  syncData();
  window.addEventListener("storage", syncData);
- window.addEventListener("orvia-appointments-updated", syncData);
+ window.addEventListener("Dental Life-appointments-updated", syncData);
  return () => {
  window.removeEventListener("storage", syncData);
- window.removeEventListener("orvia-appointments-updated", syncData);
+ window.removeEventListener("Dental Life-appointments-updated", syncData);
  };
  }, []);
 
