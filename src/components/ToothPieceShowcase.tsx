@@ -157,7 +157,7 @@ export default function ToothPieceShowcase({
             </div>
  </motion.div>
 
- <div className="relative w-full flex items-center justify-center min-h-[240px] sm:min-h-[300px] md:min-h-[330px] overflow-hidden px-1 sm:px-2">
+ <div className="relative w-full flex items-center justify-center min-h-[250px] sm:min-h-[300px] md:min-h-[340px] pb-2 overflow-hidden px-1 sm:px-2">
  <motion.div
  style={{ y: watermarkY, opacity: watermarkOpacity }}
  className="w-full flex items-center justify-center pointer-events-none select-none"
@@ -199,9 +199,9 @@ export default function ToothPieceShowcase({
  whileDrag={{ cursor: "grabbing" }}
  style={{
  maskImage:
- "radial-gradient(ellipse 74% 80% at 50% 50%, black 70%, transparent 99%)",
+ "radial-gradient(ellipse 88% 94% at 50% 48%, black 82%, transparent 100%)",
  WebkitMaskImage:
- "radial-gradient(ellipse 74% 80% at 50% 50%, black 70%, transparent 99%)",
+ "radial-gradient(ellipse 88% 94% at 50% 48%, black 82%, transparent 100%)",
  }}
  className="cursor-grab active:cursor-grabbing"
  >
@@ -209,7 +209,7 @@ export default function ToothPieceShowcase({
                 src={current.imageSrc}
  alt={current.treatment}
  draggable={false}
- className="w-44 h-52 sm:w-56 sm:h-64 md:w-64 md:h-72 object-contain pointer-events-none"
+ className="w-36 h-44 sm:w-44 sm:h-52 md:w-52 md:h-60 lg:w-56 lg:h-64 object-contain pointer-events-none"
  />
                 <div className="w-full flex justify-center mt-3">
                   <div
