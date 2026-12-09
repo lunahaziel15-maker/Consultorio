@@ -210,9 +210,6 @@ export default function DentalArchSelector({
  <polygon
  key={t.id}
  points={t.points}
- onClick={(e) => { toggleTooth(t.id); if ((e as unknown as React.PointerEvent).pointerType === "touch") setHoveredId(null); }}
- onMouseEnter={(e) => { if ((e as unknown as React.PointerEvent).pointerType !== "touch") setHoveredId(t.id); }}
- onMouseLeave={() => setHoveredId(null)}
  fill={
  !isSelected && isHovered
  ? "rgba(56, 189, 248, 0.16)"
@@ -228,7 +225,31 @@ export default function DentalArchSelector({
  strokeWidth={isSelected ? "1.35" : isHovered ? "1.1" : "0"}
  strokeLinejoin="round"
  className="cursor-pointer transition-colors duration-150"
- />
+ 
+                  onPointerDown={(e) => {
+                    if (e.pointerType !== "mouse") {
+                      setHoveredId(null);
+                    }
+                  }}
+                  onPointerEnter={(e) => {
+                    if (e.pointerType === "mouse") {
+                      setHoveredId(t.id);
+                    }
+                  }}
+                  onPointerLeave={() => {
+                    setHoveredId(null);
+                  }}
+                  onPointerUp={(e) => {
+                    if (e.pointerType !== "mouse") {
+                      setHoveredId(null);
+                    }
+                  }}
+                  onPointerCancel={() => setHoveredId(null)}
+                  onClick={() => {
+                    toggleTooth(t.id);
+                    setHoveredId(null);
+                  }}
+                />
  );
  })}
  </svg>
