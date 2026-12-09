@@ -331,7 +331,7 @@ export default function Home() {
           </nav>
         </header>
 
-        <div className="relative z-20 w-full max-w-7xl mx-auto px-6 md:px-12 pt-0 pb-44 sm:pb-52 lg:pb-60 my-auto">
+        <div className="relative z-20 w-full max-w-7xl mx-auto px-6 md:px-12 pt-0 pb-24 sm:pb-52 lg:pb-60 my-auto">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             <motion.div
               className="lg:col-span-7 space-y-4"
@@ -369,12 +369,12 @@ export default function Home() {
             </motion.div>
 
             <motion.div
-              className="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col gap-3 lg:items-end"
+              className="lg:col-span-5 grid grid-cols-2 sm:flex sm:flex-row lg:flex-col gap-2.5 sm:gap-3 lg:items-end"
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, delay: 0.1, ease: "easeOut" }}
             >
-              <div className="p-3.5 rounded-2xl bg-white/15 backdrop-blur-md border border-white/25 w-full sm:w-auto lg:w-72">
+              <div className="p-2.5 sm:p-3.5 rounded-2xl bg-white/15 backdrop-blur-md border border-white/25 w-full sm:w-auto lg:w-72">
                 <span className="font-display text-2xl sm:text-3xl font-semibold text-white block">
                   98%
                 </span>
@@ -383,7 +383,7 @@ export default function Home() {
                 </span>
               </div>
 
-              <div className="p-3.5 rounded-2xl bg-white/15 backdrop-blur-md border border-white/25 flex items-center gap-3 w-full sm:w-auto lg:w-72">
+              <div className="p-2.5 sm:p-3.5 rounded-2xl bg-white/15 backdrop-blur-md border border-white/25 flex items-center gap-2 sm:gap-3 w-full sm:w-auto lg:w-72">
                 <div className="w-9 h-9 rounded-full bg-white/20 border border-white/35 flex items-center justify-center font-display font-semibold text-xs text-white shrink-0">
                   4.9★
                 </div>
