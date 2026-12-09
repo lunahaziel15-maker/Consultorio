@@ -282,7 +282,7 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-white text-slate-900 selection:bg-[#0089C4] selection:text-white">
-      <section className="relative bg-[#0089C4] text-white overflow-hidden h-[100svh] min-h-[600px] max-h-[760px] flex flex-col justify-between">
+      <section className="relative bg-[#0089C4] text-white overflow-hidden h-[100svh] min-h-[600px] max-h-[760px] flex flex-col justify-start sm:justify-between">
         <motion.div
           className="pointer-events-none select-none absolute inset-0 z-0 overflow-hidden bg-[#0089C4]"
           style={{
@@ -331,10 +331,10 @@ export default function Home() {
           </nav>
         </header>
 
-        <div className="relative z-20 w-full max-w-7xl mx-auto px-6 md:px-12 pt-0 pb-24 sm:pb-52 lg:pb-60 my-auto">
+        <div className="relative z-20 w-full max-w-7xl mx-auto px-6 md:px-12 pt-1 pb-6 sm:pt-0 sm:pb-52 lg:pb-60 sm:my-auto">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             <motion.div
-              className="lg:col-span-7 space-y-4"
+              className="lg:col-span-7 space-y-2.5 sm:space-y-4"
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, ease: "easeOut" }}
@@ -369,7 +369,7 @@ export default function Home() {
             </motion.div>
 
             <motion.div
-              className="lg:col-span-5 grid grid-cols-2 sm:flex sm:flex-row lg:flex-col gap-2.5 sm:gap-3 lg:items-end"
+              className="lg:col-span-5 grid grid-cols-2 sm:flex sm:flex-row lg:flex-col gap-2 sm:gap-3 lg:items-end pt-1 sm:pt-0"
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, delay: 0.1, ease: "easeOut" }}
