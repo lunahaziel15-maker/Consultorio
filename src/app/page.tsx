@@ -1114,18 +1114,27 @@ export default function Home() {
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div className="min-w-0">
+                  <div className="min-w-0 max-w-full overflow-hidden">
                     <label className="block font-semibold text-slate-700 mb-1">
                       Fecha preferida
                     </label>
-                    <input
-                      type="date"
-                      min={getLocalTodayISO()}
-                      value={bookingDate && bookingDate >= getLocalTodayISO() ? bookingDate : getLocalTodayISO()}
-                      onChange={(e) => setBookingDate(e.target.value)}
-                      style={{ width: "100%", minWidth: 0, maxWidth: "100%", boxSizing: "border-box" }}
-                      className="w-full min-w-0 max-w-full block rounded-xl border border-slate-300 px-3.5 py-2.5 text-slate-900 bg-white focus:outline-none focus:border-blue-600"
-                    />
+                    <div className="w-full max-w-full overflow-hidden rounded-xl border border-slate-300 bg-white focus-within:border-blue-600">
+                      <input
+                        type="date"
+                        min={getLocalTodayISO()}
+                        value={bookingDate && bookingDate >= getLocalTodayISO() ? bookingDate : getLocalTodayISO()}
+                        onChange={(e) => setBookingDate(e.target.value)}
+                        style={{
+                          width: "100%",
+                          maxWidth: "100%",
+                          minWidth: 0,
+                          boxSizing: "border-box",
+                          WebkitAppearance: "none",
+                          appearance: "none",
+                        }}
+                        className="w-full max-w-full min-w-0 block bg-transparent px-3.5 py-2.5 text-slate-900 focus:outline-none"
+                      />
+                    </div>
                   </div>
                   <div className="min-w-0">
                     <label className="block font-semibold text-slate-700 mb-1">
