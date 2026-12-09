@@ -1,0 +1,826 @@
+﻿"use client";
+
+import React, { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import {
+  ArrowUpRight,
+  Sparkles,
+  Calendar,
+  CheckCircle2,
+  X,
+  SlidersHorizontal,
+  Scan,
+  ShieldCheck,
+  MonitorCheck,
+  Stethoscope,
+  Star,
+  MapPin,
+  Clock,
+  Phone,
+} from "lucide-react";
+import DentalMotionHero from "@/components/DentalMotionHero";
+import DentalAssistantWidget from "@/components/DentalAssistantWidget";
+import ToothPieceShowcase from "@/components/ToothPieceShowcase";
+import WhiteningArchSlider from "@/components/WhiteningArchSlider";
+
+const TECH_STEPS = [
+  {
+    id: "escaner",
+    title: "Escáner 3D",
+    desc: "Ves tu boca en pantalla en tiempo real sin pastas ni moldes incómodos.",
+    badge: "Precisión micrométrica",
+    metric: "60 seg",
+    metricLabel: "Escaneo digital completo",
+  },
+  {
+    id: "radiografia",
+    title: "Radiografía digital",
+    desc: "Imagen inmediata con 90% menos radiación para detectar caries ocultas al instante.",
+    badge: "Diagnóstico HD",
+    metric: "0 seg",
+    metricLabel: "Revelado instantáneo en sillón",
+  },
+  {
+    id: "sala",
+    title: "Sala preparada",
+    desc: "Anestesia digital controlada y música ambiental para una sesión sin ansiedad.",
+    badge: "Protocolo Sin Dolor",
+    metric: "100%",
+    metricLabel: "Confort térmico y acústico",
+  },
+  {
+    id: "esterilizado",
+    title: "Material esterilizado",
+    desc: "Instrumental sellado en autoclave hospitalario abierto frente a ti antes de iniciar.",
+    badge: "Bioseguridad Certificada",
+    metric: "ISO",
+    metricLabel: "Control bacteriológico estricto",
+  },
+];
+
+const DOCTORS = [
+  {
+    name: "Dra. Valeria Mendoza",
+    role: "Rehabilitación & Estética Digital",
+    exp: "11 años de experiencia • Especialidad UNAM",
+    initials: "VM",
+  },
+  {
+    name: "Dr. Sebastián Torres",
+    role: "Implantología & Cirugía Guiada 3D",
+    exp: "14 años de experiencia • Posgrado en Implantología",
+    initials: "ST",
+  },
+  {
+    name: "Dr. Mateo Castellanos",
+    role: "Ortodoncia Invisible & Armonización",
+    exp: "9 años de experiencia • Certificación Invisalign",
+    initials: "MC",
+  },
+];
+
+const REVIEWS = [
+  {
+    quote:
+      "Vi mi boca en 3D antes de empezar. Así sí me animé y cero dolor.",
+    author: "Fernanda R.",
+    treatment: "Profilaxis & Resinas",
+  },
+  {
+    quote:
+      "Me entregaron el precio cerrado desde la primera cita, sin sorpresas.",
+    author: "Carlos M.",
+    treatment: "Implante Dental 3D",
+  },
+  {
+    quote:
+      "Cerraron el espacio de mis dientes en meses, sin brackets metálicos.",
+    author: "Sofía L.",
+    treatment: "Alineadores Invisibles",
+  },
+  {
+    quote:
+      "Todo limpio y explicado paso a paso. Volví con toda mi familia.",
+    author: "Alejandro G.",
+    treatment: "Limpieza Ultrasónica",
+  },
+];
+
+const FOUR_STEPS = [
+  {
+    num: "01",
+    title: "Pides tu cita",
+    desc: "En línea o por WhatsApp. Te confirmamos horario sin esperas.",
+  },
+  {
+    num: "02",
+    title: "Revisión y escaneo",
+    desc: "Ves tu boca en pantalla 3D y te explicamos todo sin prisas.",
+  },
+  {
+    num: "03",
+    title: "Tu plan con precio",
+    desc: "Sabes exactamente qué haremos y cuánto cuesta antes de empezar.",
+  },
+  {
+    num: "04",
+    title: "Empezamos",
+    desc: "Sin dolor y a tu ritmo, con seguimiento personalizado.",
+  },
+];
+
+export default function Home() {
+  const [isBookingOpen, setIsBookingOpen] = useState(false);
+  const [legalModal, setLegalModal] = useState<"privacidad" | "cofepris" | null>(null);
+  const [isAiOpen, setIsAiOpen] = useState(false);
+  const [legalModal, setLegalModal] = useState<"privacidad" | "cofepris" | null>(null);
+  const [selectedTreatment, setSelectedTreatment] = useState("Valoración Digital 3D");
+  const [legalModal, setLegalModal] = useState<"privacidad" | "cofepris" | null>(null);
+  const [bookingSuccess, setBookingSuccess] = useState(false);
+  const [legalModal, setLegalModal] = useState<"privacidad" | "cofepris" | null>(null);
+  const [sliderPos, setSliderPos] = useState(50);
+  const [legalModal, setLegalModal] = useState<"privacidad" | "cofepris" | null>(null);
+  const [activeTech, setActiveTech] = useState(0);
+  const [legalModal, setLegalModal] = useState<"privacidad" | "cofepris" | null>(null);
+  const [patientName, setPatientName] = useState("");
+  const [legalModal, setLegalModal] = useState<"privacidad" | "cofepris" | null>(null);
+  const [patientPhone, setPatientPhone] = useState("");
+  const [legalModal, setLegalModal] = useState<"privacidad" | "cofepris" | null>(null);
+  const [bookingDate, setBookingDate] = useState("");
+  const [legalModal, setLegalModal] = useState<"privacidad" | "cofepris" | null>(null);
+  const [bookingTime, setBookingTime] = useState("10:00 AM");
+  const [legalModal, setLegalModal] = useState<"privacidad" | "cofepris" | null>(null);
+
+  const handleOpenBooking = (treatmentName = "Valoración Digital 3D") => {
+    setSelectedTreatment(treatmentName);
+    setBookingSuccess(false);
+    setIsBookingOpen(true);
+  };
+
+  const handleConfirmBooking = (e: React.FormEvent) => {
+    e.preventDefault();
+    setBookingSuccess(true);
+  };
+
+  return (
+    <div className="min-h-screen bg-white text-slate-900 selection:bg-blue-600 selection:text-white">
+      {/* =====================================================================
+          1. HERO AZUL CLÍNICO MONUMENTAL (CLONADO DEL VIDEO)
+      ===================================================================== */}
+      <section className="relative bg-gradient-to-br from-[#1956A6] via-[#2771CA] to-[#529DF2] text-white overflow-x-clip overflow-y-visible">
+        {/* SOLO AZUL DE FONDO CON RESPLANDOR AMBIENTAL SUAVE */}
+        <div className="pointer-events-none absolute inset-0 overflow-hidden">
+          <motion.div animate={{ x: ["-6%", "6%", "-6%"], y: ["-3%", "4%", "-3%"], scale: [1, 1.08, 1] }} transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }} className="absolute -inset-16 bg-[radial-gradient(ellipse_65%_58%_at_68%_42%,rgba(147,197,253,0.32),rgba(39,113,202,0.1)_65%,transparent_100%)]" />
+        </div>{/* NAVBAR INTEGRADA SOBRE EL HERO */}
+        <header className="relative z-30 max-w-7xl mx-auto flex items-center justify-between px-6 md:px-12 py-6">
+          <a href="#" className="flex items-center gap-2.5 group">
+            <div className="w-8 h-8 rounded-xl bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center text-white">
+              <Sparkles className="w-4 h-4" />
+            </div>
+            <span className="font-display font-semibold text-xl tracking-tight text-white">
+              Orvia Dental
+            </span>
+          </a>
+
+          <nav className="hidden lg:flex items-center gap-7 text-xs font-medium text-white/85">
+            <a href="#tratamientos" className="hover:text-white transition-colors">
+              Tratamientos
+            </a>
+            <a href="#resultados" className="hover:text-white transition-colors">
+              Casos
+            </a>
+            <a href="#equipo" className="hover:text-white transition-colors">
+              Equipo
+            </a>
+            <a href="#tecnologia" className="hover:text-white transition-colors">
+              Tecnología 3D
+            </a>
+            <a href="#proceso" className="hover:text-white transition-colors">
+              Cómo funciona
+            </a>
+          </nav>
+
+          {/* Acciones Encabezado: Asistente IA + Botón Crema Agenda tu cita */}
+          <div className="flex items-center gap-2.5">
+            <button
+              onClick={() => setIsAiOpen((prev) => !prev)}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-white text-xs font-medium transition-all cursor-pointer"
+            >
+              <Sparkles className="w-3.5 h-3.5 text-cyan-200" />
+              <span>Asistente IA</span>
+            </button>
+
+            <button
+              onClick={() => handleOpenBooking("Valoración Digital 3D")}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#F5F2EB] hover:bg-white text-slate-900 text-xs font-semibold shadow-sm transition-all cursor-pointer"
+            >
+              <span>Agenda tu cita</span>
+            </button>
+          </div>
+        </header>
+
+        {/* CONTENIDO PRINCIPAL DEL HERO */}
+        <div className="relative z-20 max-w-7xl mx-auto px-6 md:px-12 pt-6 pb-16 lg:pb-20">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            {/* Columna Izquierda (7 cols) */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, ease: "easeOut" }}
+              className="lg:col-span-7 space-y-6"
+            >
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/12 border border-white/20 text-[10px] font-semibold uppercase tracking-[0.18em] text-blue-50">
+                CLÍNICA DENTAL DIGITAL • LEÓN
+              </div>
+
+              <h1 className="font-display text-5xl sm:text-6xl md:text-[76px] font-medium tracking-tight text-white leading-[0.98]">
+                Recupera <br />
+                tu sonrisa
+              </h1>
+
+              <p className="text-blue-100/90 text-sm sm:text-base leading-relaxed max-w-md">
+                Implantes, carillas y ortodoncia planificados en 3D, con tu plan
+                y tu precio cerrados desde la primera cita.
+              </p>
+
+              {/* Botón Crema estilo Molara con flecha circular */}
+              <div className="pt-1 flex flex-wrap items-center gap-4">
+                <motion.button
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                  onClick={() => handleOpenBooking("Valoración Digital 3D")}
+                  className="group inline-flex items-center gap-3 pl-5 pr-2 py-2 rounded-full bg-[#F5F2EB] hover:bg-white text-slate-900 font-semibold text-xs sm:text-sm shadow-lg shadow-blue-950/20 transition-all cursor-pointer"
+                >
+                  <span>Agenda tu cita</span>
+                  <span className="w-8 h-8 rounded-full bg-slate-900 text-white flex items-center justify-center transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                    <ArrowUpRight className="w-4 h-4" />
+                  </span>
+                </motion.button>
+
+                <a
+                  href="#tratamientos"
+                  className="text-xs font-medium text-white/85 hover:text-white underline underline-offset-4 px-2 py-2"
+                >
+                  Ver tratamientos
+                </a>
+              </div>
+
+              {/* Bloque inferior estilo video: Métrica 98% + Tarjeta de especialista */}
+              <div className="pt-6 grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-lg">
+                <div className="p-4 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15">
+                  <span className="font-display text-3xl sm:text-4xl font-semibold text-white block">
+                    98%
+                  </span>
+                  <span className="text-xs text-blue-100">
+                    de pacientes vuelven y nos recomiendan
+                  </span>
+                </div>
+
+                <div className="p-4 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-full bg-cyan-300/25 border border-white/30 flex items-center justify-center font-display font-semibold text-sm text-white shrink-0">
+                    4.9★
+                  </div>
+                  <div>
+                    <p className="text-xs font-semibold text-white">
+                      Atención sin dolor
+                    </p>
+                    <p className="text-[11px] text-blue-100/85">
+                      +480 sonrisas restauradas con escaneo 3D
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Columna Derecha (5 cols): Diente flotando libre sin fondo ni bordes */}
+            <div className="lg:col-span-5 relative lg:-mb-28 z-30">
+              <DentalMotionHero />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          2. LO QUE HACEMOS, PIEZA POR PIEZA (LETRAS GIGANTES DETRÁS DEL DIENTE)
+      ===================================================================== */}
+      <div className="pt-8 lg:pt-14">
+        <ToothPieceShowcase onSelectTreatment={handleOpenBooking} />
+      </div>
+
+      {/* =====================================================================
+          3. SECCIÓN OSCURA: ARRASTRA Y MIRA LO QUE CAMBIA (ANTES Y DESPUÉS)
+      ===================================================================== */}
+      <section
+        id="resultados"
+        className="py-24 px-6 md:px-14 bg-[#071930] text-white relative overflow-hidden"
+      >
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_25%_30%,rgba(37,113,202,0.22),transparent_55%)]" />
+
+        <div className="max-w-6xl mx-auto relative z-10">
+          <div className="text-center max-w-xl mx-auto mb-14">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-cyan-300/80">
+              CASOS REALES
+            </span>
+            <h2 className="font-display text-3xl sm:text-5xl font-medium tracking-tight text-white mt-2 leading-[1.08]">
+              Arrastra y mira <br />
+              lo que cambia
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            {/* Tarjeta Clínica Izquierda */}
+            <div className="lg:col-span-5 p-7 sm:p-8 rounded-3xl bg-white/[0.05] border border-white/10 backdrop-blur-md space-y-5">
+              <span className="inline-block px-3 py-1 rounded-full bg-cyan-400/15 text-cyan-300 text-xs font-medium">
+                Blanqueamiento + Restauración
+              </span>
+              <h3 className="font-display text-2xl font-medium text-white">
+                Eliminación de caries y sarro profundo
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                Devolvemos la estructura, el brillo y la salud completa del
+                esmalte en una sola sesión clínica sin sensibilidad posterior.
+              </p>
+
+              <div className="pt-3 border-t border-white/10 grid grid-cols-2 gap-4 text-xs">
+                <div>
+                  <span className="text-slate-400 block">Duración</span>
+                  <span className="font-semibold text-white">1 sesión (45 min)</span>
+                </div>
+                <div>
+                  <span className="text-slate-400 block">Sensibilidad</span>
+                  <span className="font-semibold text-emerald-400">0% sin dolor</span>
+                </div>
+              </div>
+
+              <button
+                onClick={() => handleOpenBooking("Restauración y Blanqueamiento")}
+                className="w-full py-3 rounded-full bg-[#F5F2EB] hover:bg-white text-slate-900 font-semibold text-xs transition-colors cursor-pointer"
+              >
+                Quiero este resultado
+              </button>
+            </div>
+
+            {/* Comparador Interactivo Derecha: Arcada 3D de 4 Dientes + Barra de Brillo */}
+            <div className="lg:col-span-7">
+              <WhiteningArchSlider />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          4. QUIÉN TE ATIENDE (ESPECIALISTAS CON TARJETAS AZUL CIELO)
+      ===================================================================== */}
+      <section id="equipo" className="py-24 px-6 md:px-14 bg-white">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center max-w-xl mx-auto mb-14">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-400">
+              EQUIPO CLÍNICO
+            </span>
+            <h2 className="font-display text-3xl sm:text-5xl font-medium tracking-tight text-slate-900 mt-2">
+              Quién te atiende
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {DOCTORS.map((doc, idx) => (
+              <motion.div
+                key={doc.name}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ duration: 0.45, delay: idx * 0.1 }}
+                className="group rounded-3xl overflow-hidden border border-slate-200/70 bg-white shadow-2xs"
+              >
+                {/* Avatar estilizado sobre degradado azul clínico como en el video */}
+                <div className="h-56 bg-gradient-to-b from-[#6BA6E8] to-[#9BC5F5] flex items-end justify-center pt-8 relative overflow-hidden">
+                  <div className="w-36 h-44 rounded-t-full bg-white/25 backdrop-blur-xs border-t border-x border-white/40 flex flex-col items-center justify-center text-white shadow-inner transition-transform duration-500 group-hover:scale-105">
+                    <span className="font-display text-3xl font-semibold tracking-tight">
+                      {doc.initials}
+                    </span>
+                    <span className="text-[10px] uppercase tracking-widest text-white/85 mt-1">
+                      Especialista
+                    </span>
+                  </div>
+                </div>
+
+                <div className="p-6">
+                  <h3 className="font-display text-lg font-semibold text-slate-900">
+                    {doc.name}
+                  </h3>
+                  <p className="text-xs font-medium text-blue-600 mt-0.5">
+                    {doc.role}
+                  </p>
+                  <p className="text-xs text-slate-500 mt-2">{doc.exp}</p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          5. VES TU BOCA ANTES DE TOCARLA (TECNOLOGÍA INTERACTIVA)
+      ===================================================================== */}
+      <section
+        id="tecnologia"
+        className="py-24 px-6 md:px-14 bg-[#F8FAFC] border-y border-slate-100"
+      >
+        <div className="max-w-6xl mx-auto">
+          <div className="max-w-xl mb-12">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-400">
+              TECNOLOGÍA Y CONFORT
+            </span>
+            <h2 className="font-display text-3xl sm:text-5xl font-medium tracking-tight text-slate-900 mt-2 leading-[1.08]">
+              Ves tu boca <br />
+              antes de tocarla
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            {/* Lista Izquierda Interactiva */}
+            <div className="lg:col-span-5 divide-y divide-slate-200/80 border-y border-slate-200/80">
+              {TECH_STEPS.map((step, idx) => {
+                const isSelected = activeTech === idx;
+                return (
+                  <button
+                    key={step.id}
+                    onClick={() => setActiveTech(idx)}
+                    className={`w-full py-5 px-3 text-left transition-colors cursor-pointer flex items-start justify-between gap-4 ${
+                      isSelected ? "bg-white rounded-2xl shadow-2xs" : ""
+                    }`}
+                  >
+                    <div>
+                      <h3
+                        className={`font-display text-lg font-medium ${
+                          isSelected ? "text-blue-600" : "text-slate-800"
+                        }`}
+                      >
+                        {step.title}
+                      </h3>
+                      <p className="text-xs text-slate-500 mt-1 leading-relaxed">
+                        {step.desc}
+                      </p>
+                    </div>
+                    <span
+                      className={`w-2 h-2 rounded-full mt-2 shrink-0 ${
+                        isSelected ? "bg-blue-600" : "bg-slate-300"
+                      }`}
+                    />
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Tarjeta Visual Derecha */}
+            <div className="lg:col-span-7">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={TECH_STEPS[activeTech].id}
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -12 }}
+                  transition={{ duration: 0.25 }}
+                  className="rounded-3xl bg-gradient-to-br from-[#1956A6] to-[#3B82F6] text-white p-8 sm:p-12 shadow-xl relative overflow-hidden min-h-[320px] flex flex-col justify-between"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="px-3.5 py-1 rounded-full bg-white/15 border border-white/25 text-xs font-medium">
+                      {TECH_STEPS[activeTech].badge}
+                    </span>
+                    <Scan className="w-6 h-6 text-cyan-200" />
+                  </div>
+
+                  <div className="my-8">
+                    <span className="font-display text-5xl sm:text-6xl font-semibold block">
+                      {TECH_STEPS[activeTech].metric}
+                    </span>
+                    <span className="text-sm text-blue-100 mt-1 block">
+                      {TECH_STEPS[activeTech].metricLabel}
+                    </span>
+                  </div>
+
+                  <p className="text-xs sm:text-sm text-blue-50/90 max-w-md leading-relaxed">
+                    {TECH_STEPS[activeTech].desc}
+                  </p>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          6. LO QUE DICEN AL SALIR (RESEÑAS CON FONDO AZUL CIELO)
+      ===================================================================== */}
+      <section className="py-24 px-6 md:px-14 bg-gradient-to-b from-[#6FA8E8] to-[#98C4F4] text-white">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center max-w-xl mx-auto mb-14">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/80">
+              PACIENTES REALES
+            </span>
+            <h2 className="font-display text-3xl sm:text-5xl font-medium tracking-tight text-white mt-2">
+              Lo que dicen al salir
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {REVIEWS.map((rev) => (
+              <div
+                key={rev.author}
+                className="p-6 rounded-3xl bg-white text-slate-900 shadow-lg shadow-blue-950/10 flex flex-col justify-between space-y-6"
+              >
+                <div>
+                  <div className="flex items-center gap-0.5 text-amber-400 mb-3">
+                    {[...Array(5)].map((_, i) => (
+                      <Star key={i} className="w-3.5 h-3.5 fill-current" />
+                    ))}
+                  </div>
+                  <p className="text-xs sm:text-sm font-medium text-slate-800 leading-relaxed">
+                    “{rev.quote}”
+                  </p>
+                </div>
+
+                <div className="pt-3 border-t border-slate-100">
+                  <span className="text-xs font-bold text-slate-900 block">
+                    {rev.author}
+                  </span>
+                  <span className="text-[11px] text-slate-400">
+                    {rev.treatment}
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          7. DE LA CITA A TU PLAN, EN CUATRO PASOS + CTA FINAL
+      ===================================================================== */}
+      <section id="proceso" className="py-24 px-6 md:px-14 bg-white">
+        <div className="max-w-6xl mx-auto">
+          <div className="max-w-xl mb-14">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-400">
+              CÓMO FUNCIONA
+            </span>
+            <h2 className="font-display text-3xl sm:text-5xl font-medium tracking-tight text-slate-900 mt-2 leading-[1.08]">
+              De la cita a tu plan, <br />
+              en cuatro pasos
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            {/* 4 Pasos Numerados Izquierda */}
+            <div className="lg:col-span-6 space-y-7">
+              {FOUR_STEPS.map((st) => (
+                <div key={st.num} className="flex items-start gap-4">
+                  <span className="font-display text-xs font-bold text-blue-600 bg-blue-50 px-2.5 py-1 rounded-full mt-0.5">
+                    {st.num}
+                  </span>
+                  <div>
+                    <h3 className="font-display text-xl font-medium text-slate-900">
+                      {st.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-slate-500 mt-1 leading-relaxed">
+                      {st.desc}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Mockup Visual del Plan con Precio Cerrado Derecha */}
+            <div className="lg:col-span-6">
+              <div className="rounded-[32px] bg-[#F4F7FC] border border-slate-200/80 p-7 sm:p-9 shadow-sm space-y-6">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <span className="text-[10px] font-bold uppercase tracking-widest text-blue-600">
+                      PRESUPUESTO DIGITAL TRANSPARENTE
+                    </span>
+                    <h3 className="font-display text-xl font-semibold text-slate-900 mt-0.5">
+                      Plan de Tratamiento
+                    </h3>
+                  </div>
+                  <ShieldCheck className="w-6 h-6 text-emerald-600" />
+                </div>
+
+                <div className="bg-white rounded-2xl p-5 border border-slate-200/70 space-y-3 text-xs">
+                  <div className="flex items-center justify-between py-1.5 border-b border-slate-100">
+                    <span className="text-slate-600">
+                      Escaneo Intraoral 3D + Diagnóstico
+                    </span>
+                    <span className="font-semibold text-emerald-600">
+                      Incluido
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between py-1.5 border-b border-slate-100">
+                    <span className="text-slate-600">
+                      Profilaxis Ultrasónica Air-Flow
+                    </span>
+                    <span className="font-semibold text-slate-900">
+                      $950 MXN
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between py-1.5">
+                    <span className="text-slate-600">
+                      Restauración Biomimética (por pieza)
+                    </span>
+                    <span className="font-semibold text-slate-900">
+                      $1,100 MXN
+                    </span>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
+                  <div className="text-xs text-slate-500">
+                    Sin cargos ocultos • Pagos flexibles
+                  </div>
+                  <button
+                    onClick={() => handleOpenBooking("Valoración Digital 3D")}
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#1D63B8] hover:bg-blue-800 text-white text-xs font-semibold transition-colors cursor-pointer"
+                  >
+                    <span>Agendar mi cita ahora</span>
+                    <ArrowUpRight className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          FOOTER CLÍNICO CON UBICACIÓN Y HORARIOS
+      ===================================================================== */}
+      <footer className="bg-[#071930] text-white py-14 px-6 md:px-14">
+        <footer className="bg-[#071930] text-white py-14 px-6 md:px-14">
+        <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-10 border-b border-white/10">
+              <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400">
+                <button
+                  type="button"
+                  onClick={() => setLegalModal("privacidad")}
+                  className="hover:text-white transition-colors underline-offset-4 hover:underline cursor-pointer"
+                >
+                  Aviso de Privacidad
+                </button>
+                <span>•</span>
+                <button
+                  type="button"
+                  onClick={() => setLegalModal("cofepris")}
+                  className="hover:text-white transition-colors underline-offset-4 hover:underline cursor-pointer"
+                >
+                  Permiso COFEPRIS
+                </button>
+              </div>
+          <div className="space-y-2">
+            <div className="flex items-center gap-2">
+              <Sparkles className="w-4 h-4 text-cyan-400" />
+              <span className="font-display font-semibold text-xl">
+                Orvia Dental
+              </span>
+            </div>
+            <p className="text-xs text-slate-400 max-w-sm">
+              Odontología digital de alta precisión, tratamientos sin dolor y
+              precios transparentes desde la primera consulta.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 text-xs text-slate-300">
+            <div className="flex items-start gap-2">
+              <MapPin className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
+              <span>Blvd. Campestre #1420, Jardines del Moral, León, Gto.</span>
+            </div>
+            <div className="flex items-start gap-2">
+              <Clock className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
+              <span>Lun–Vie 9:30–19:30 • Sáb 9:30–14:30</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <Phone className="w-4 h-4 text-cyan-400 shrink-0" />
+              <span>(477) 123-4567</span>
+            </div>
+          </div>
+        </div>
+
+        <div className="max-w-6xl mx-auto pt-6 flex flex-col sm:flex-row items-center justify-between text-[11px] text-slate-400 gap-2">
+              <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400">
+                <button
+                  type="button"
+                  onClick={() => setLegalModal("privacidad")}
+                  className="hover:text-white transition-colors underline-offset-4 hover:underline cursor-pointer"
+                >
+                  Aviso de Privacidad
+                </button>
+                <span>•</span>
+                <button
+                  type="button"
+                  onClick={() => setLegalModal("cofepris")}
+                  className="hover:text-white transition-colors underline-offset-4 hover:underline cursor-pointer"
+                >
+                  Permiso COFEPRIS
+                </button>
+              </div>
+          <span>© {new Date().getFullYear()} Orvia Dental. Todos los derechos reservados.</span>
+            <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400">
+              <button
+                type="button"
+                onClick={() => setLegalModal("privacidad")}
+                className="hover:text-white transition-colors underline-offset-4 hover:underline cursor-pointer"
+              >
+                Aviso de Privacidad
+              </button>
+              <span>•</span>
+              <button
+                type="button"
+                onClick={() => setLegalModal("cofepris")}
+                className="hover:text-white transition-colors underline-offset-4 hover:underline cursor-pointer"
+              >
+                Permiso COFEPRIS
+              </button>
+            </div>
+            <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400">
+              <button
+                type="button"
+                onClick={() => setLegalModal("privacidad")}
+                className="hover:text-white transition-colors underline-offset-4 hover:underline cursor-pointer"
+              >
+                Aviso de Privacidad
+              </button>
+              <span>•</span>
+              <button
+                type="button"
+                onClick={() => setLegalModal("cofepris")}
+                className="hover:text-white transition-colors underline-offset-4 hover:underline cursor-pointer"
+              >
+                Permiso COFEPRIS
+              </button>
+            
+            <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400">
+              <button
+                type="button"
+                onClick={() => setLegalModal("privacidad")}
+                className="hover:text-white transition-colors underline-offset-4 hover:underline cursor-pointer"
+              >
+                Aviso de Privacidad
+              </button>
+              <span>•</span>
+              <button
+                type="button"
+                onClick={() => setLegalModal("cofepris")}
+                className="hover:text-white transition-colors underline-offset-4 hover:underline cursor-pointer"
+              >
+                Permiso COFEPRIS
+              </button>
+            </div>
+        </div>
+        </div>
+</footer>
+
+      {legalModal && (
+        <div
+          onClick={() => setLegalModal(null)}
+          className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-lg rounded-2xl bg-white text-slate-800 p-6 shadow-2xl border border-slate-200 space-y-4"
+          >
+            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+              <h3 className="text-lg font-bold text-slate-900">
+                {legalModal === "privacidad" ? "Aviso de Privacidad — Orvia Dental" : "Permiso Sanitario COFEPRIS — Orvia Dental"}
+              </h3>
+              <button
+                type="button"
+                onClick={() => setLegalModal(null)}
+                className="text-slate-400 hover:text-slate-700 text-sm font-semibold px-2 py-1 rounded-lg cursor-pointer"
+              >
+                Cerrar
+              </button>
+            </div>
+
+            {legalModal === "privacidad" ? (
+              <div className="text-xs sm:text-sm text-slate-600 space-y-2.5 leading-relaxed">
+                <p>
+                  <strong>Orvia Dental</strong> (León, Guanajuato) recaba y trata sus datos personales y de salud exclusivamente para agendar citas, integrar su expediente clínico odontológico, elaborar planes de tratamiento y dar seguimiento a su atención.
+                </p>
+                <p>
+                  Usted puede ejercer en cualquier momento sus derechos de Acceso, Rectificación, Cancelación y Oposición (ARCO) comunicándose directamente con nuestra clínica.
+                </p>
+              </div>
+            ) : (
+              <div className="text-xs sm:text-sm text-slate-600 space-y-2.5 leading-relaxed">
+                <p>
+                  Los servicios de odontología, diagnóstico digital y estética dental de <strong>Orvia Dental</strong> en León, Guanajuato operan bajo regulación sanitaria aplicable en materia de salud y publicidad sanitaria.
+                </p>
+                <p className="rounded-xl bg-slate-50 border border-slate-200 p-3 text-xs text-slate-700">
+                  <strong>Clave / Folio de Aviso o Permiso Sanitario:</strong> Pendiente de asignar / Capturar folio oficial de la clínica.
+                </p>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+
