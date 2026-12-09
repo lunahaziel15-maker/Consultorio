@@ -15,7 +15,7 @@ const outfit = Outfit({
 });
 
 export const metadata: Metadata = {
-  icons: { icon: "/logo-pestana-icon.png?v=7", shortcut: "/logo-pestana-icon.png?v=7", apple: "/logo-pestana-icon.png?v=7" },
+  icons: { icon: "/icono.png?v=9", shortcut: "/icono.png?v=9", apple: "/icono.png?v=9" },
  title: "Orvia Dental | Odontología y Atención sin Dolor",
  description:
  "Cuidado dental personalizado con escaneo 3D, protocolos sin dolor, precios transparentes y agendamiento instantáneo.",
