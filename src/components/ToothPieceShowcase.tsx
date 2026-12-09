@@ -243,6 +243,7 @@ export default function ToothPieceShowcase({
 
             <div className="mt-3 flex flex-col items-center gap-1.5 select-none" aria-hidden="true">
               
+            </div>
  </motion.div>
  </AnimatePresence>
  </motion.div>
