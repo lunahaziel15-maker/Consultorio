@@ -153,7 +153,7 @@ export default function ToothPieceShowcase({
             pieza por pieza
           </h2>
 
-          <div className="mt-3.5 inline-flex flex-wrap items-center justify-center gap-1.5 p-1 rounded-full bg-slate-100 border border-slate-200/70">
+          <div className="mt-3.5 inline-flex flex-nowrap overflow-x-auto sm:flex-wrap sm:overflow-visible items-center justify-center gap-1.5 p-1 rounded-full bg-slate-100 border border-slate-200/70">
             {TREATMENTS.map((item, idx) => {
               const isActive = idx === activeIdx;
               return (
@@ -161,7 +161,7 @@ export default function ToothPieceShowcase({
                   key={item.id}
                   type="button"
                   onClick={() => setActiveIdx(idx)}
-                  className={`px-4 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer ${
+                  className={`px-2 sm:px-4  py-1.5 rounded-full text-[11px] sm:text-xs  font-medium transition-all cursor-pointer ${
                     isActive
                       ? "bg-white text-slate-900 shadow-xs font-semibold"
                       : "text-slate-500 hover:text-slate-900"
@@ -244,7 +244,7 @@ export default function ToothPieceShowcase({
             <p className="text-[11px] sm:text-xs text-slate-500 leading-relaxed">
               {current.description}
             </p>
-            <div className="pt-1 flex items-center gap-4 text-[11px] sm:text-xs font-semibold">
+            <div className="pt-1 flex items-center gap-4 text-[11px] sm:text-[11px] sm:text-xs  font-semibold">
               <span className="text-[#0089C4]">{current.note}</span>
               <button
                 type="button"
