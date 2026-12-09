@@ -153,26 +153,30 @@ export default function ToothPieceShowcase({
  pieza por pieza
  </h2>
 
- <div className="mt-3.5 inline-flex flex-nowrap overflow-x-auto sm:flex-wrap sm:overflow-visible items-center justify-center gap-1.5 p-1 rounded-full bg-slate-100 border border-slate-200/70">
- {TREATMENTS.map((item, idx) => {
- const isActive = idx === activeIdx;
- return (
- <button
- key={item.id}
- type="button"
- onClick={() => setActiveIdx(idx)}
- className={`px-2 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-medium transition-all cursor-pointer ${
- isActive
- ? "bg-white text-slate-900 shadow-xs font-semibold"
- : "text-slate-500 hover:text-slate-900"
- }`}
- >
- {item.tab}
- </button>
- );
- })}
- </div>
- </div>
+ <div className="mt-4 flex items-center justify-center gap-2.5 select-none" role="tablist" aria-label="Indicador de tratamiento">
+              {Array.from({ length: TREATMENTS.length }).map((_, dotIdx) => {
+                const isActive = activeIdx === dotIdx;
+                return (
+                  <button
+                    key={dotIdx}
+                    type="button"
+                    aria-label={`Ir a opción ${dotIdx + 1}`}
+                    onClick={() => setActiveIdx(dotIdx)}
+                    className="relative h-2.5 flex items-center justify-center cursor-pointer focus:outline-none group"
+                  >
+                    <motion.span
+                      layout
+                      transition={{ type: "spring", stiffness: 460, damping: 30, mass: 0.7 }}
+                      className={`block h-2.5 rounded-full transition-colors duration-200 ${
+                        isActive
+                          ? "w-8 bg-gradient-to-r from-[#0077AB] via-[#0089C4] to-[#29AEE8] shadow-[0_0_12px_rgba(0,137,196,0.55)]"
+                          : "w-2.5 bg-slate-200 group-hover:bg-slate-300"
+                      }`}
+                    />
+                  </button>
+                );
+              })}
+            </div>
  </motion.div>
 
  <div className="relative w-full flex items-center justify-center min-h-[240px] sm:min-h-[300px] md:min-h-[330px] overflow-hidden px-1 sm:px-2">
