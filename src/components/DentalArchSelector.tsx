@@ -179,7 +179,7 @@ export default function DentalArchSelector({
  viewBox={`0 0 ${teethData.width} ${teethData.height}`}
  className="w-full h-full overflow-visible"
  aria-label="Arcada dental interactiva"
- >
+  style={{ WebkitTapHighlightColor: "transparent", touchAction: "manipulation" }}>
  <defs>
  <clipPath id="selectedTeethClip">
  {TEETH.filter((t) => selected.includes(t.id)).map((t) => (
@@ -210,8 +210,8 @@ export default function DentalArchSelector({
  <polygon
  key={t.id}
  points={t.points}
- onClick={() => toggleTooth(t.id)}
- onMouseEnter={() => setHoveredId(t.id)}
+ onClick={(e) => { toggleTooth(t.id); if ((e as React.PointerEvent).pointerType === "touch") setHoveredId(null); }}
+ onMouseEnter={(e) => { if ((e as React.PointerEvent).pointerType !== "touch") setHoveredId(t.id); }}
  onMouseLeave={() => setHoveredId(null)}
  fill={
  !isSelected && isHovered
@@ -328,7 +328,7 @@ export default function DentalArchSelector({
  {selectedTeethList.map((t) => (
  <span
  key={t.id}
- onClick={() => toggleTooth(t.id)}
+ onClick={(e) => { toggleTooth(t.id); if ((e as React.PointerEvent).pointerType === "touch") setHoveredId(null); }}
  title="Clic para quitar esta pieza"
  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white border border-sky-100 text-[11px] font-medium text-slate-700 hover:border-red-200 hover:text-red-600 transition-colors cursor-pointer"
  >
