@@ -241,9 +241,7 @@ export default function ToothPieceShowcase({
                   );
                 })}
               </div>
-              <span className="text-[11px] font-medium text-slate-400 tracking-wide">
-                Desliza para cambiar
-              </span>
+              
             </div>
  </motion.div>
  </AnimatePresence>
