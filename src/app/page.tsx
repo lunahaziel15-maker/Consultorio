@@ -68,19 +68,19 @@ const DOCTORS = [
   {
     name: "Dra. Valeria Mendoza",
     role: "RehabilitaciÃ³n & EstÃ©tica Digital",
-    exp: "11 aÃ±os de experiencia â€¢ Especialidad UNAM",
+    exp: "11 aÃ±os de experiencia • Especialidad UNAM",
     initials: "VM",
   },
   {
     name: "Dr. SebastiÃ¡n Torres",
     role: "ImplantologÃ­a & CirugÃ­a Guiada 3D",
-    exp: "14 aÃ±os de experiencia â€¢ Posgrado en ImplantologÃ­a",
+    exp: "14 aÃ±os de experiencia • Posgrado en ImplantologÃ­a",
     initials: "ST",
   },
   {
     name: "Dr. Mateo Castellanos",
     role: "Ortodoncia Invisible & ArmonizaciÃ³n",
-    exp: "9 aÃ±os de experiencia â€¢ CertificaciÃ³n Invisalign",
+    exp: "9 aÃ±os de experiencia • CertificaciÃ³n Invisalign",
     initials: "MC",
   },
 ];
@@ -353,7 +353,7 @@ const [isBookingOpen, setIsBookingOpen] = useState(false);
               Equipo
             </a>
             <a href="#proceso" className="hover:text-white transition-colors">
-              CÃ³mo funciona
+              Cómo funciona
             </a>
           </nav>
         </header>
@@ -368,7 +368,7 @@ const [isBookingOpen, setIsBookingOpen] = useState(false);
               className="lg:col-span-7 space-y-4"
             >
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-xs border border-white/25 text-[10px] font-semibold uppercase tracking-[0.18em] text-white">
-                CLÃNICA DENTAL DIGITAL â€¢ LEÃ“N
+                CLÃNICA DENTAL DIGITAL • LEÓN
               </div>
 
               <h1 className="font-display text-4xl sm:text-5xl md:text-[62px] font-medium tracking-tight text-white leading-[0.98] drop-shadow-[0_2px_16px_rgba(14,82,175,0.28)]">
@@ -418,7 +418,7 @@ const [isBookingOpen, setIsBookingOpen] = useState(false);
                 </div>
                 <div>
                   <p className="text-xs font-semibold text-white">
-                    AtenciÃ³n sin dolor
+                    Atención sin dolor
                   </p>
                   <p className="text-[11px] text-white/90">
                     +480 sonrisas restauradas con escaneo 3D
@@ -807,7 +807,7 @@ const [isBookingOpen, setIsBookingOpen] = useState(false);
 
                 <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
                   <div className="text-xs text-slate-500">
-                    Sin cargos ocultos â€¢ Pagos flexibles
+                    Sin cargos ocultos • Pagos flexibles
                   </div>
                   <button
                     onClick={() => handleOpenBooking("ValoraciÃ³n Digital 3D")}
@@ -849,7 +849,7 @@ const [isBookingOpen, setIsBookingOpen] = useState(false);
             </div>
             <div className="flex items-start gap-2">
               <Clock className="w-4 h-4 text-sky-100 shrink-0 mt-0.5" />
-              <span>Lunâ€“Vie 9:30â€“19:30 â€¢ SÃ¡b 9:30â€“14:30</span>
+              <span>Lunâ€“Vie 9:30â€“19:30 • SÃ¡b 9:30â€“14:30</span>
             </div>
             <div className="flex items-center gap-2">
               <Phone className="w-4 h-4 text-sky-100 shrink-0" />
@@ -868,7 +868,7 @@ const [isBookingOpen, setIsBookingOpen] = useState(false);
             >
               Aviso de Privacidad
             </button>
-            <span>â€¢</span>
+            <span>•</span>
             <button
               type="button"
               onClick={() => setLegalModal("cofepris")}
@@ -904,8 +904,8 @@ const [isBookingOpen, setIsBookingOpen] = useState(false);
                 />
               </div>
               <div>
-                <p className="text-xs font-semibold leading-tight">Asistente IA â€¢ Dental Life</p>
-                <p className="text-[11px] text-blue-100">En lÃ­nea â€¢ LeÃ³n, Gto.</p>
+                <p className="text-xs font-semibold leading-tight">Asistente IA • Dental Life</p>
+                <p className="text-[11px] text-blue-100">En lÃ­nea • LeÃ³n, Gto.</p>
               </div>
             </div>
             <button
@@ -1158,7 +1158,7 @@ const [isBookingOpen, setIsBookingOpen] = useState(false);
                     <label className="block font-semibold text-slate-700 mb-1">
                       Fecha preferida
                     </label>
-                    <input
+                    <input className="w-full min-w-0 max-w-full block"
                       type="date" style={{ width: "100%", minWidth: 0, maxWidth: "100%", boxSizing: "border-box" }}
                       min={getLocalTodayISO()}
                       value={bookingDate && bookingDate >= getLocalTodayISO() ? bookingDate : getLocalTodayISO()}
