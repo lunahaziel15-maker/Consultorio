@@ -391,7 +391,7 @@ export default function DentalArchSelector({
  <button
  type="button"
  onClick={() => onOpenBooking(activeProblem.treatment, bookingDetail)}
- className="mt-4 w-full sm:w-auto min-w-[265px] px-7 py-3.5 rounded-full bg-[#0089C4] hover:bg-[#0073A6] text-white text-sm font-semibold shadow-[0_12px_26px_-6px_rgba(0,137,196,0.45)] transition-all inline-flex items-center justify-center gap-2 cursor-pointer"
+ className="mt-4 w-full sm:w-auto min-w-[265px] px-7 py-3.5 rounded-full bg-[#0089C4]  text-white text-sm font-semibold shadow-[0_12px_26px_-6px_rgba(0,137,196,0.45)] transition-all inline-flex items-center justify-center gap-2 cursor-pointer"
  >
  <span>Solicitar esta cotización</span>
  <ArrowUpRight className="w-4 h-4" />
