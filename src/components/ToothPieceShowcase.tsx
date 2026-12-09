@@ -242,7 +242,7 @@ export default function ToothPieceShowcase({
                 </button>
               );
             })}
-          </div>
+          </motion.div>
  </div>
  </motion.div>
  </motion.section>
