@@ -178,8 +178,8 @@ export default function ToothPieceShowcase({
  {current.watermark}
  </motion.span>
  </AnimatePresence>
-        <div className="mt-2 flex justify-center z-10">
-          <div className="mt-3 flex items-center justify-center gap-2.5 select-none" role="tablist" aria-label="Indicador de tratamiento">
+        <div className="w-full flex justify-center mt-3 z-10">
+            <div className="mt-3 flex items-center justify-center gap-2.5 select-none" role="tablist" aria-label="Indicador de tratamiento">
                 {TREATMENTS.map((item, dotIdx) => {
                   const isActive = activeIdx === dotIdx;
                   return (
@@ -202,7 +202,7 @@ export default function ToothPieceShowcase({
                   );
                 })}
               </div>
-        </div>
+          </div>
  </motion.div>
 
  <motion.div
