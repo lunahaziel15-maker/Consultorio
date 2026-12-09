@@ -228,6 +228,23 @@ export default function ToothPieceShowcase({
  draggable={false}
  className="w-44 h-52 sm:w-56 sm:h-64 md:w-64 md:h-72 object-contain pointer-events-none"
  />
+
+            <div className="mt-3 flex flex-col items-center gap-1.5 select-none" aria-hidden="true">
+              <div className="flex items-center justify-center gap-2">
+                {[0, 1, 2, 3].map((dotIdx) => {
+                  const isActive = activeIdx === dotIdx;
+                  return (
+                    <span
+                      key={dotIdx}
+                      className={`h-2 rounded-full transition-all duration-300 ${isActive ? "w-6 bg-[#0089C4]" : "w-2 bg-slate-300"}`}
+                    />
+                  );
+                })}
+              </div>
+              <span className="text-[11px] font-medium text-slate-400 tracking-wide">
+                Desliza para cambiar
+              </span>
+            </div>
  </motion.div>
  </AnimatePresence>
  </motion.div>
