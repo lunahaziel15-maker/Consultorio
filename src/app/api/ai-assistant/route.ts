@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 const GROQ_API_URL = "https://api.groq.com/openai/v1/chat/completions";
 
 const MODELS_TO_TRY = [
+  "openai/gpt-oss-120b",
   "llama-3.3-70b-versatile",
   "llama-3.1-8b-instant",
 ];
@@ -67,12 +68,13 @@ export async function POST(req: Request) {
     const apiKey = (process.env.GROQ_API_KEY || "").trim();
     if (!apiKey) {
       return NextResponse.json(
-        { error: "Falta configurar GROQ_API_KEY en el servidor" },
+        { error: "Falta configurar GROQ_API_KEY en Vercel" },
         { status: 500 }
       );
     }
 
     let lastError = "";
+    let lastStatus = 502;
 
     for (const model of MODELS_TO_TRY) {
       const response = await fetch(GROQ_API_URL, {
@@ -102,13 +104,18 @@ export async function POST(req: Request) {
           });
         }
       } else {
+        lastStatus = response.status;
         lastError = await response.text();
-        console.error(`Groq error con modelo ${model}:`, lastError);
+        console.error(`Groq error (${response.status}) con modelo ${model}:`, lastError);
       }
     }
 
     return NextResponse.json(
-      { error: "Error en servicio Groq", details: lastError },
+      {
+        error: "Error en servicio Groq",
+        status: lastStatus,
+        details: lastError,
+      },
       { status: 502 }
     );
   } catch (err) {
