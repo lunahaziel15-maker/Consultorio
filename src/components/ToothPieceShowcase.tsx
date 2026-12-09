@@ -212,29 +212,37 @@ export default function ToothPieceShowcase({
  className="w-44 h-52 sm:w-56 sm:h-64 md:w-64 md:h-72 object-contain pointer-events-none"
  />
                 <div className="w-full flex justify-center mt-3">
-                  <div className="mt-3 flex items-center justify-center gap-2.5 select-none" role="tablist" aria-label="Indicador de tratamiento">
-                {TREATMENTS.map((item, dotIdx) => {
-                  const isActive = activeIdx === dotIdx;
-                  return (
+                  <div
+                  role="tablist"
+                  aria-label="Indicador de tratamiento"
+                  className="relative inline-flex items-center justify-center gap-3 px-3.5 py-2 rounded-full bg-slate-100/90 border border-slate-200/80 shadow-xs select-none"
+                >
+                  <motion.span
+                    aria-hidden="true"
+                    initial={false}
+                    animate={{ x: activeIdx * 24 }}
+                    transition={{ type: "tween", duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                    style={{ left: "14px" }}
+                    className="pointer-events-none absolute w-3 h-3 rounded-full bg-[#0089C4] shadow-[0_0_8px_rgba(0,137,196,0.45)]"
+                  />
+                  {TREATMENTS.map((item, dotIdx) => (
                     <button
                       key={item.id}
                       type="button"
                       aria-label={`Ir a ${item.tab}`}
                       onClick={() => setActiveIdx(dotIdx)}
-                      className="relative w-3 h-3 flex items-center justify-center cursor-pointer focus:outline-none"
+                      className="relative z-10 w-3 h-3 flex items-center justify-center cursor-pointer focus:outline-none"
                     >
-                      <span className="w-2.5 h-2.5 rounded-full bg-slate-300/80 border border-slate-400/30 block" />
-                      {isActive && (
-                        <motion.span
-                          layoutId="activeToothDot"
-                          transition={{ type: "tween", duration: 0.24, ease: "easeInOut" }}
-                          className="absolute inset-0 m-auto w-3 h-3 rounded-full bg-[#0089C4] shadow-[0_0_8px_rgba(0,137,196,0.45)]"
-                        />
-                      )}
+                      <span
+                        className={`w-3 h-3 rounded-full transition-colors duration-200 ${
+                          activeIdx === dotIdx
+                            ? "bg-transparent"
+                            : "bg-slate-300/85 border border-slate-400/35 hover:bg-slate-400/70"
+                        }`}
+                      />
                     </button>
-                  );
-                })}
-              </div>
+                  ))}
+                </div>
                 </div>
           </motion.div>
  </AnimatePresence>
